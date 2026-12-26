@@ -29,8 +29,8 @@ class ContentRepository {
   final String? remoteBaseUrl;
 
   static const _manifestCacheKey = 'content_manifest_v1';
-  static const _lessonsCacheKey = 'content_lessons_en_v1';
-  static const _scenariosCacheKey = 'content_scenarios_en_v1';
+  String _lessonsCacheKey(String locale) => 'content_lessons_${locale}_v1';
+  String _scenariosCacheKey(String locale) => 'content_scenarios_${locale}_v1';
 
   static ContentManifest parseManifest(String raw) {
     final decoded = jsonDecode(raw);
@@ -100,7 +100,7 @@ class ContentRepository {
     var usedCache = false;
 
     try {
-      final cachedLessonsRaw = resolvedPrefs.getString(_lessonsCacheKey);
+      final cachedLessonsRaw = resolvedPrefs.getString(_lessonsCacheKey(locale));
       if (cachedLessonsRaw != null) {
         final cachedLessons = parseLessons(cachedLessonsRaw);
         if (cachedLessons.version >= bundledLessons.version) {
@@ -114,7 +114,8 @@ class ContentRepository {
     }
 
     try {
-      final cachedScenariosRaw = resolvedPrefs.getString(_scenariosCacheKey);
+      final cachedScenariosRaw =
+          resolvedPrefs.getString(_scenariosCacheKey(locale));
       if (cachedScenariosRaw != null) {
         final cachedScenarios = parseScenarios(cachedScenariosRaw);
         if (cachedScenarios.version >= bundledScenarios.version) {
@@ -194,10 +195,10 @@ class ContentRepository {
       final resolvedPrefs = prefs ?? await SharedPreferences.getInstance();
       await resolvedPrefs.setString(_manifestCacheKey, manifestResp.body);
       if (lessonsRaw != null) {
-        await resolvedPrefs.setString(_lessonsCacheKey, lessonsRaw);
+        await resolvedPrefs.setString(_lessonsCacheKey(locale), lessonsRaw);
       }
       if (scenariosRaw != null) {
-        await resolvedPrefs.setString(_scenariosCacheKey, scenariosRaw);
+        await resolvedPrefs.setString(_scenariosCacheKey(locale), scenariosRaw);
       }
 
       return ContentBundle(

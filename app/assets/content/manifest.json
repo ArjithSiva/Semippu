@@ -7,6 +7,12 @@
       "lessonsFile": "lessons/en/lessons.v1.json",
       "scenariosVersion": 1,
       "scenariosFile": "scenarios/en/scenarios.v1.json"
+    },
+    "ta": {
+      "lessonsVersion": 1,
+      "lessonsFile": "lessons/ta/lessons.v1.json",
+      "scenariosVersion": 1,
+      "scenariosFile": "scenarios/ta/scenarios.v1.json"
     }
   }
 }

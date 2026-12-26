@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/locale/locale_controller.dart';
 import '../../app/theme/metro_tokens.dart';
 import '../../shared/widgets/poster_card.dart';
 import 'onboarding_controller.dart';
@@ -97,8 +98,11 @@ class OnboardingScreen extends ConsumerWidget {
                         children: [
                           ChoiceChip(
                             label: const Text('English'),
-                            selected: state.preferredLocaleCode == 'en',
-                            onSelected: (_) => notifier.setLocale('en'),
+                            selected: ref.watch(localeProvider).languageCode == 'en',
+                            onSelected: (_) {
+                              notifier.setLocale('en');
+                              ref.read(localeProvider.notifier).setLocaleCode('en');
+                            },
                             selectedColor: c.highlight,
                             side: BorderSide(
                               color: c.border,
@@ -106,9 +110,12 @@ class OnboardingScreen extends ConsumerWidget {
                             ),
                           ),
                           ChoiceChip(
-                            label: const Text('தமிழ் (Prep)'),
-                            selected: state.preferredLocaleCode == 'ta',
-                            onSelected: (_) => notifier.setLocale('ta'),
+                            label: const Text('தமிழ்'),
+                            selected: ref.watch(localeProvider).languageCode == 'ta',
+                            onSelected: (_) {
+                              notifier.setLocale('ta');
+                              ref.read(localeProvider.notifier).setLocaleCode('ta');
+                            },
                             selectedColor: c.highlight,
                             side: BorderSide(
                               color: c.border,

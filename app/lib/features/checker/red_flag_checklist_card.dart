@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/locale/app_strings.dart';
 import '../../app/theme/metro_tokens.dart';
 import '../../core/scam/red_flag_checklist.dart';
 import '../../shared/widgets/poster_card.dart';
@@ -28,6 +29,7 @@ class _RedFlagChecklistCardState extends State<RedFlagChecklistCard> {
   @override
   Widget build(BuildContext context) {
     final c = context.metro;
+    final s = AppStrings.of(context);
     final eval = evaluateRedFlagChecklist(_selected);
 
     return PosterCard(
@@ -40,21 +42,21 @@ class _RedFlagChecklistCardState extends State<RedFlagChecklistCard> {
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              const PosterTag(label: '6-TAP OFFLINE CHECK'),
+              PosterTag(label: s.sixTapBadge),
               TextButton(
                 onPressed: () => setState(_selected.clear),
-                child: const Text('Reset'),
+                child: Text(s.resetLabel),
               ),
             ],
           ),
           const SizedBox(height: 8),
           Text(
-            'Quick Red-Flag Checklist',
+            s.sixTapHeading,
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 4),
           Text(
-            'Works 100% offline. Nothing is saved or sent anywhere.',
+            s.sixTapSub,
             style: Theme.of(context)
                 .textTheme
                 .bodyMedium

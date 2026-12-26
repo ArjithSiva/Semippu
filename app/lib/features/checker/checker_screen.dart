@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/locale/app_strings.dart';
 import '../../app/theme/metro_tokens.dart';
 import '../../core/content/content_models.dart';
 import '../../core/scam/checker_api_client.dart';
@@ -90,6 +91,7 @@ class _CheckerScreenState extends ConsumerState<CheckerScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.metro;
+    final s = AppStrings.of(context);
     final aiConsent = ref.watch(onboardingProvider).onlineAiConsent;
     final liveMasked = _inputController.text.isEmpty
         ? null
@@ -112,14 +114,12 @@ class _CheckerScreenState extends ConsumerState<CheckerScreen> {
                       runSpacing: 6,
                       children: [
                         PosterTag(
-                          label: aiConsent
-                              ? 'AI CONSENT ON · GROQ ZDR'
-                              : 'OFFLINE-ONLY · AI TEXT OFF',
+                          label: aiConsent ? s.aiConsentBadge : s.offlineBadge,
                           backgroundColor: aiConsent ? c.primary : c.highlight,
                           textColor: aiConsent ? c.onPrimary : c.onHighlight,
                         ),
                         PosterTag(
-                          label: 'NEVER LABELS "SAFE"',
+                          label: s.neverSafeBadge,
                           backgroundColor: c.surfaceAlt,
                           textColor: c.ink,
                         ),
@@ -127,7 +127,7 @@ class _CheckerScreenState extends ConsumerState<CheckerScreen> {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      'Check a Message',
+                      s.checkerHeading,
                       style: Theme.of(context).textTheme.displaySmall,
                     ),
                     const SizedBox(height: 6),
@@ -147,7 +147,7 @@ class _CheckerScreenState extends ConsumerState<CheckerScreen> {
                       maxLines: 8,
                       onChanged: (_) => setState(() {}),
                       decoration: InputDecoration(
-                        hintText: 'Paste SMS, WhatsApp, or email text here (never stored)...',
+                        hintText: s.checkerHint,
                         filled: true,
                         fillColor: c.surfaceAlt,
                         border: OutlineInputBorder(
@@ -188,13 +188,13 @@ class _CheckerScreenState extends ConsumerState<CheckerScreen> {
                               : _analyze,
                           icon: const Icon(Icons.shield_outlined),
                           label: Text(
-                            _loadingAi ? 'Checking...' : 'Check Message',
+                            _loadingAi ? s.checkerChecking : s.checkerAction,
                           ),
                         ),
                         OutlinedButton.icon(
                           onPressed: _clear,
                           icon: const Icon(Icons.clear),
-                          label: const Text('Clear'),
+                          label: Text(s.clearLabel),
                         ),
                       ],
                     ),

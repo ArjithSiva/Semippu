@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/locale/app_strings.dart';
 import '../../app/theme/metro_tokens.dart';
 import 'poster_card.dart';
 
@@ -26,8 +27,9 @@ class _HelpSheetBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.metro;
+    final s = AppStrings.of(context);
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -35,7 +37,7 @@ class _HelpSheetBody extends StatelessWidget {
           children: [
             Row(
               children: [
-                const PosterTag(label: 'URGENT HELP'),
+                PosterTag(label: s.helpUrgentBadge),
                 const Spacer(),
                 IconButton(
                   tooltip: 'Close help sheet',
@@ -46,12 +48,12 @@ class _HelpSheetBody extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              'Lost money or shared an OTP?',
+              s.helpLostMoney,
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             const SizedBox(height: 8),
             Text(
-              'Report immediately through India’s official cybercrime channels:',
+              s.helpReportLead,
               style: Theme.of(context)
                   .textTheme
                   .bodyMedium
@@ -65,7 +67,7 @@ class _HelpSheetBody extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'National Cyber Crime Helpline',
+                    s.helpHelplineLabel,
                     style: Theme.of(context)
                         .textTheme
                         .titleMedium
@@ -90,7 +92,7 @@ class _HelpSheetBody extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Official Reporting Portal',
+                    s.helpPortalLabel,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 4),

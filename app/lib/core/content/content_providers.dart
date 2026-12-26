@@ -1,26 +1,36 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/locale/locale_controller.dart';
 import 'content_models.dart';
 import 'content_repository.dart';
 
-final contentRepositoryProvider = Provider<ContentRepository>(
-  (ref) => ContentRepository(),
-);
+const _apiBaseUrl = String.fromEnvironment('API_BASE_URL');
 
-/// Riverpod 3.x [AsyncNotifier] serving bundled content immediately on first run.
+final contentRepositoryProvider = Provider<ContentRepository>((ref) {
+  final base = _apiBaseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+  return ContentRepository(
+    remoteBaseUrl: base.isEmpty ? null : '$base/content',
+  );
+});
+
+/// Riverpod 3.x [AsyncNotifier] serving bundled content for the active locale.
 class ContentBundleNotifier extends AsyncNotifier<ContentBundle> {
   @override
   Future<ContentBundle> build() async {
+    final locale = ref.watch(localeProvider).languageCode;
     final repo = ref.read(contentRepositoryProvider);
-    final initial = await repo.loadBundledOrCached();
-    return initial;
+    return repo.loadBundledOrCached(locale: locale);
   }
 
   Future<void> refresh() async {
     final current = state.asData?.value;
     if (current == null) return;
+    final locale = ref.read(localeProvider).languageCode;
     final repo = ref.read(contentRepositoryProvider);
-    final updated = await repo.tryRefreshFromRemote(current: current);
+    final updated = await repo.tryRefreshFromRemote(
+      current: current,
+      locale: locale,
+    );
     if (!ref.mounted) return;
     if (updated != null) {
       state = AsyncData(updated);

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/locale/app_strings.dart';
 import '../../app/theme/metro_tokens.dart';
 import '../../core/budget/budget_math.dart';
 import '../../shared/widgets/help_sheet.dart';
@@ -50,12 +51,12 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 14),
                     Text(
-                      'Plan every rupee. Spot traps first.',
+                      AppStrings.of(context).homeHeroTitle,
                       style: Theme.of(context).textTheme.displaySmall,
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'No accounts, no cloud database. Pure Dart math & link checks.',
+                      AppStrings.of(context).homeHeroSub,
                       style: Theme.of(context)
                           .textTheme
                           .bodyLarge

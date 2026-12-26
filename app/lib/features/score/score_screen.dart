@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/locale/app_strings.dart';
 import '../../app/theme/metro_tokens.dart';
 import '../../core/content/content_providers.dart';
 import '../../shared/widgets/help_sheet.dart';
@@ -14,12 +15,13 @@ class ScoreScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.metro;
+    final s = AppStrings.of(context);
     final bundleAsync = ref.watch(contentBundleProvider);
     final session = ref.watch(practiceProvider);
     final notifier = ref.read(practiceProvider.notifier);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Practice Score')),
+      appBar: AppBar(title: Text(s.scoreTitle)),
       body: bundleAsync.when(
         loading: () => const Center(
           child: Padding(
@@ -64,7 +66,7 @@ class ScoreScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            'Remember: Semippu never labels any message "safe". Always verify independently.',
+                            s.scoreNoSafeNote,
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
@@ -140,11 +142,11 @@ class ScoreScreen extends ConsumerWidget {
                             notifier.resetSession();
                             context.go('/practice');
                           },
-                          child: const Text('Practice Again'),
+                          child: Text(s.practiceAgainLabel),
                         ),
                         OutlinedButton(
                           onPressed: () => context.go('/lessons'),
-                          child: const Text('Review Lessons'),
+                          child: Text(s.reviewLessonsLabel),
                         ),
                         OutlinedButton.icon(
                           onPressed: () => showHelpSheet(context),

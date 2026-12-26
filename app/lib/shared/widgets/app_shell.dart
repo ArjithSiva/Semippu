@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/locale/app_strings.dart';
+import '../../app/locale/locale_controller.dart';
 import '../../app/theme/metro_tokens.dart';
 import '../../app/theme/theme_controller.dart';
 import 'help_sheet.dart';
@@ -17,26 +19,6 @@ class AppShell extends ConsumerWidget {
 
   final StatefulNavigationShell navigationShell;
 
-  static const _destinations = [
-    (label: 'Home', icon: Icons.home_outlined, activeIcon: Icons.home),
-    (
-      label: 'Budget',
-      icon: Icons.pie_chart_outline,
-      activeIcon: Icons.pie_chart,
-    ),
-    (
-      label: 'Lessons',
-      icon: Icons.menu_book_outlined,
-      activeIcon: Icons.menu_book,
-    ),
-    (
-      label: 'Practice',
-      icon: Icons.chat_bubble_outline,
-      activeIcon: Icons.chat_bubble,
-    ),
-    (label: 'Check', icon: Icons.shield_outlined, activeIcon: Icons.shield),
-  ];
-
   void _onSelect(int index) {
     navigationShell.goBranch(
       index,
@@ -47,9 +29,34 @@ class AppShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.metro;
+    final s = AppStrings.of(context);
     final isWide = MediaQuery.sizeOf(context).width >= 600;
     final brightness = Theme.of(context).brightness;
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
+
+    final destinations = [
+      (label: s.navHome, icon: Icons.home_outlined, activeIcon: Icons.home),
+      (
+        label: s.navBudget,
+        icon: Icons.pie_chart_outline,
+        activeIcon: Icons.pie_chart,
+      ),
+      (
+        label: s.navLessons,
+        icon: Icons.menu_book_outlined,
+        activeIcon: Icons.menu_book,
+      ),
+      (
+        label: s.navPractice,
+        icon: Icons.chat_bubble_outline,
+        activeIcon: Icons.chat_bubble,
+      ),
+      (
+        label: s.navCheck,
+        icon: Icons.shield_outlined,
+        activeIcon: Icons.shield,
+      ),
+    ];
 
     final appBar = AppBar(
       title: Row(
@@ -78,12 +85,25 @@ class AppShell extends ConsumerWidget {
             ),
           ),
           const SizedBox(width: 10),
-          const Flexible(
-            child: Text('Semippu', overflow: TextOverflow.ellipsis),
+          Flexible(
+            child: Text(s.appTitle, overflow: TextOverflow.ellipsis),
           ),
         ],
       ),
       actions: [
+        IconButton(
+          tooltip: s.langToggleTooltip,
+          onPressed: () => ref.read(localeProvider.notifier).toggle(),
+          icon: Text(
+            s.langToggleLabel,
+            style: TextStyle(
+              fontFamily: MetroTokens.displayFont,
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
+              color: c.ink,
+            ),
+          ),
+        ),
         IconButton(
           tooltip: brightness == Brightness.dark
               ? 'Switch to light mode'
@@ -103,7 +123,7 @@ class AppShell extends ConsumerWidget {
               backgroundColor: c.alert,
               foregroundColor: c.onAlert,
               minimumSize: const Size(48, 38),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             ),
             onPressed: () => showHelpSheet(context),
             icon: const Icon(Icons.phone_in_talk_outlined, size: 18),
@@ -132,7 +152,7 @@ class AppShell extends ConsumerWidget {
                 onDestinationSelected: _onSelect,
                 labelType: NavigationRailLabelType.all,
                 destinations: [
-                  for (final d in _destinations)
+                  for (final d in destinations)
                     NavigationRailDestination(
                       icon: Icon(d.icon),
                       selectedIcon: Icon(d.activeIcon),
@@ -166,7 +186,7 @@ class AppShell extends ConsumerWidget {
           selectedIndex: navigationShell.currentIndex,
           onDestinationSelected: _onSelect,
           destinations: [
-            for (final d in _destinations)
+            for (final d in destinations)
               NavigationDestination(
                 icon: Icon(d.icon),
                 selectedIcon: Icon(d.activeIcon),

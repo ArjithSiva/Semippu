@@ -69,7 +69,9 @@ flutter:
   assets:
     - assets/content/manifest.json
     - assets/content/lessons/en/lessons.v1.json
+    - assets/content/lessons/ta/lessons.v1.json
     - assets/content/scenarios/en/scenarios.v1.json
+    - assets/content/scenarios/ta/scenarios.v1.json
 
   fonts:
     - family: BalooThambi2

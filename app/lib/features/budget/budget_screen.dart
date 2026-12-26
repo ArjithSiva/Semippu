@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/locale/app_strings.dart';
 import '../../app/theme/metro_tokens.dart';
 import '../../core/budget/budget_math.dart';
 import '../../core/budget/budget_models.dart';
@@ -22,6 +23,7 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.metro;
+    final s = AppStrings.of(context);
     final state = ref.watch(budgetProvider);
     final notifier = ref.read(budgetProvider.notifier);
     final alloc = state.allocation;
@@ -44,10 +46,10 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const PosterTag(label: 'PURE DART MATH · NO CLOUD DB'),
+                      PosterTag(label: s.budgetBadge),
                       const SizedBox(height: 8),
                       Text(
-                        'Budget & Money Tools',
+                        s.budgetHeading,
                         style: Theme.of(context).textTheme.displaySmall,
                       ),
                     ],
@@ -55,7 +57,7 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
                   OutlinedButton.icon(
                     onPressed: notifier.reset,
                     icon: const Icon(Icons.refresh, size: 18),
-                    label: const Text('Reset'),
+                    label: Text(s.resetLabel),
                   ),
                 ],
               ),
@@ -68,7 +70,7 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Safe to spend today',
+                      s.safeToSpendLabel,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: alloc.shortfall > 0
                             ? c.alertText
@@ -108,7 +110,7 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Monthly Take-Home & Fixed Bills',
+                      s.monthlyIncomeSection,
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
                     const SizedBox(height: 12),
@@ -147,7 +149,7 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Split Preset',
+                      s.splitPresetLabel,
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
                     const SizedBox(height: 10),
@@ -267,7 +269,7 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Student-Friendly Line Items',
+                      s.lineItemsHeading,
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
                     const SizedBox(height: 4),
@@ -327,15 +329,15 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const PosterTag(label: 'COMPACT MONEY TOOLS · NO ADVICE'),
+                    PosterTag(label: s.toolsBadge),
                     const SizedBox(height: 10),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        for (var i = 0; i < _toolTitles.length; i++)
+                        for (var i = 0; i < s.toolTitles.length; i++)
                           ChoiceChip(
-                            label: Text(_toolTitles[i]),
+                            label: Text(s.toolTitles[i]),
                             selected: _selectedTool == i,
                             onSelected: (_) =>
                                 setState(() => _selectedTool = i),
@@ -374,13 +376,6 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
     );
   }
 }
-
-const _toolTitles = [
-  'Impulse Check',
-  'EMI True Cost',
-  'Sinking Fund',
-  'Emergency Buffer',
-];
 
 class _ImpulseTool extends StatelessWidget {
   const _ImpulseTool({required this.state, required this.notifier});

@@ -2,56 +2,62 @@
 
 Architecture: **Cloudflare Workers with Static Assets** (single same-origin deployment) + **Android APK via GitHub Releases**.
 
-## 1. Web App, Versioned JSONs & Groq Proxy (Cloudflare Workers with Static Assets)
-Instead of separate Cloudflare Pages and Worker deployments, one Worker project serves:
-1. The compiled Flutter Web bundle (`app/build/web`) as static assets at the edge (free static hits, no Worker CPU invocation).
-2. Versioned content JSONs (`/content/manifest.json`, `/content/lessons/...`, `/content/scenarios/...`) for offline-first updates.
-3. The AI proxy endpoint (`/api/*`), which validates input, applies request hygiene, never logs request bodies, and forwards masked text to Groq.
+## 1. Enable Groq Zero Data Retention (ZDR) & Set Secrets
+1. Open **Groq Console → Data Controls** and turn **Zero Data Retention (ZDR)** **ON**.
+2. Set Worker secrets (never commit `.env` or `.dev.vars`):
+   ```powershell
+   cd d:\Project\SEMIPPU\worker
+   npx wrangler secret put GROQ_API_KEY
+   npx wrangler secret put GROQ_MODEL
+   ```
+   *(Current production model options: `llama-3.3-70b-versatile`, `llama-3.1-8b-instant`, `openai/gpt-oss-120b`, `openai/gpt-oss-20b`.)*
 
-### Required Worker Environment Variables / Secrets
-- `GROQ_API_KEY` — set via `npx wrangler secret put GROQ_API_KEY` (never commit to Git, never expose to Flutter).
-- `GROQ_MODEL` — configurable env var (e.g., set via Wrangler var or secret; chosen during Phase 3 evaluation, never hardcoded).
+## 2. Build & Deploy to Cloudflare Workers with Static Assets
+`worker/wrangler.jsonc` maps `assets.directory` to `../app/build/web`, sets `not_found_handling: "single-page-application"` for `go_router` deep links, and routes `/api/*` through `run_worker_first`.
 
-### Groq Zero Data Retention (ZDR)
-Before pointing production traffic at Groq:
-1. Open **Groq Console → Data Controls**.
-2. Enable **Zero Data Retention (ZDR)** so inputs/outputs are not retained even for reliability/abuse logs.
-3. Note: ZDR restricts Batch Processing and Fine-Tuning, neither of which Semippu uses.
-
-### Build & Verification Commands (Foundation through Phase 3)
 ```powershell
-# 1. Flutter app tests + Web release build (from d:\Project\SEMIPPU\app)
+# 1. Build Flutter Web release + run all tests
+cd d:\Project\SEMIPPU\app
 flutter pub get
 flutter analyze
 flutter test
 flutter build web --release
 
-# 2. Worker typecheck + Vitest suite (from d:\Project\SEMIPPU\worker)
-npm install
+# 2. Sync versioned content/, run Worker tests, dry-run bundle check, and deploy
+cd d:\Project\SEMIPPU\worker
 npm test
 npm run typecheck
-
-# 3. Local same-origin Worker + Static Assets dev (copy .dev.vars.example -> .dev.vars first)
-npx wrangler dev
-
-# 4. Deploy to Cloudflare Workers with Static Assets
-npx wrangler secret put GROQ_API_KEY
-npx wrangler deploy
+npm run deploy:dry-run
+npm run deploy
 ```
 
-`worker/wrangler.jsonc` maps `assets.directory` to `../app/build/web` with `run_worker_first: ["/api/*"]`, serving Flutter web assets, `/content/*` JSONs, and `/api/check` from one same-origin deployment.
+> Local dev note: copy `worker/.dev.vars.example` to `worker/.dev.vars` (gitignored) and run `npx wrangler dev`.
 
-Output lands in `app/build/web/`, which will be mapped as `assets.directory` in `worker/wrangler.toml` during Phase 3.
+## 3. Android Release APK (GitHub Releases)
+- **Application ID:** `in.semippu.app`
+- **App Label:** `Semippu`
+- **Permissions:** `INTERNET` only
+- **Bundled Fonts:** `BalooThambi2-Variable.ttf` and `HindMadurai-{Regular,Medium,SemiBold,Bold}.ttf` (offline English & Tamil rendering).
 
-> Local dev note: Keep local Worker secrets in `worker/.dev.vars` (gitignored). Copy from `worker/.dev.vars.example` once created in Phase 3.
+### Generate a Signing Keystore (One Time)
+```powershell
+keytool -genkey -v -keystore release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias semippu
+```
+Never commit `release.jks` or `key.properties` (both are gitignored).
 
-## 2. Android APK (GitHub Releases)
-1. **Prerequisite:** Install Android Studio + Android SDK Command-line Tools and run `flutter doctor --android-licenses` until `flutter doctor -v` shows Android toolchain green.
-2. `BalooThambi2-Variable.ttf` and `HindMadurai-{Regular,Medium,SemiBold,Bold}.ttf` are already bundled under `app/assets/fonts/` and declared in `app/pubspec.yaml` so offline Tamil & English rendering works with zero network dependency.
-3. Build release APK (wired in Phase 4):
-   ```powershell
-   cd app
-   flutter build apk --release
-   ```
-4. Keep any signing keystore and `key.properties` strictly local / in CI secrets (already gitignored).
-5. Upload the signed APK as an asset on a versioned GitHub Release.
+### Add GitHub Repository Secrets & Variables
+In **GitHub → Settings → Secrets and variables → Actions**:
+- **Secrets:**
+  - `ANDROID_KEYSTORE_BASE64` (base64-encoded `release.jks`)
+  - `ANDROID_KEYSTORE_PASSWORD`
+  - `ANDROID_KEY_ALIAS` (`semippu`)
+  - `ANDROID_KEY_PASSWORD`
+- **Variables (optional, required for online AI check on APK):**
+  - `API_BASE_URL` — your deployed Cloudflare Worker origin (e.g. `https://semippu.<subdomain>.workers.dev`). Passed via `--dart-define=API_BASE_URL=...` during the release APK build; if unset, the APK falls back gracefully to offline-only mode.
+
+### Cut a Release (Automated via `.github/workflows/release-apk.yml`)
+```powershell
+git tag v1.0.0
+git push --tags
+```
+GitHub Actions runs `flutter analyze`, `flutter test`, builds `app-release.apk`, generates `app-release.apk.sha256`, and attaches both to the GitHub Release.

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/locale/app_strings.dart';
 import '../../app/theme/metro_tokens.dart';
 import '../../core/content/content_models.dart';
 import '../../core/content/content_providers.dart';
@@ -66,7 +67,7 @@ class _LessonsScreenState extends ConsumerState<LessonsScreen> {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    '10 Money & Scam Lessons',
+                    AppStrings.of(context).lessonsHeading,
                     style: Theme.of(context).textTheme.displaySmall,
                   ),
                   const SizedBox(height: 6),

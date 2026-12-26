@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/locale/app_strings.dart';
 import '../../app/theme/metro_tokens.dart';
 import '../../core/content/content_providers.dart';
 import '../../shared/widgets/poster_card.dart';
@@ -55,7 +56,7 @@ class PracticeChatScreen extends ConsumerWidget {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
-                          'PRACTICE MODE · FAKE CHAT · LINKS DISABLED',
+                          AppStrings.of(context).practiceBanner,
                           style: Theme.of(context).textTheme.labelLarge
                               ?.copyWith(color: c.onHighlight),
                         ),
@@ -112,7 +113,7 @@ class PracticeChatScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: 14),
                         Text(
-                          'What would you do with this message?',
+                          AppStrings.of(context).practiceQuestion,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         const SizedBox(height: 10),
@@ -175,7 +176,7 @@ class PracticeChatScreen extends ConsumerWidget {
                                   ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  'Takeaway: ${scenario.takeaway}',
+                                  '${AppStrings.of(context).takeawayPrefix} ${scenario.takeaway}',
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyMedium
@@ -198,7 +199,7 @@ class PracticeChatScreen extends ConsumerWidget {
                             ? () => notifier.goToIndex(safeIndex - 1)
                             : null,
                         icon: const Icon(Icons.arrow_back),
-                        label: const Text('Previous'),
+                        label: Text(AppStrings.of(context).previousLabel),
                       ),
                       Wrap(
                         spacing: 10,
@@ -206,7 +207,7 @@ class PracticeChatScreen extends ConsumerWidget {
                         children: [
                           OutlinedButton(
                             onPressed: () => context.push('/score'),
-                            child: const Text('View Score'),
+                            child: Text(AppStrings.of(context).viewScoreLabel),
                           ),
                           FilledButton.icon(
                             onPressed: () {
@@ -219,7 +220,11 @@ class PracticeChatScreen extends ConsumerWidget {
                             icon: Icon(
                               isLast ? Icons.assessment : Icons.arrow_forward,
                             ),
-                            label: Text(isLast ? 'See Score' : 'Next'),
+                            label: Text(
+                              isLast
+                                  ? AppStrings.of(context).seeScoreLabel
+                                  : AppStrings.of(context).nextLabel,
+                            ),
                           ),
                         ],
                       ),

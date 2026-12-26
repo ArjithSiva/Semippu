@@ -56,9 +56,12 @@ class AiCheckResult {
 }
 
 /// Calls the same-origin Cloudflare Worker `/api/check` proxy with **masked** text only.
+/// Uses `--dart-define=API_BASE_URL=...` when provided (required for Android APK builds);
+/// defaults to relative same-origin URLs on Web.
 class CheckerApiClient {
-  CheckerApiClient({http.Client? client, this.baseUrl = ''})
-    : _client = client ?? http.Client();
+  CheckerApiClient({http.Client? client, String? baseUrl})
+    : _client = client ?? http.Client(),
+      baseUrl = baseUrl ?? const String.fromEnvironment('API_BASE_URL');
 
   final http.Client _client;
   final String baseUrl;
@@ -67,7 +70,13 @@ class CheckerApiClient {
     required String maskedMessage,
     String locale = 'en',
   }) async {
-    final uri = Uri.parse('$baseUrl/api/check');
+    final normalizedBase = baseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+    if (normalizedBase.isEmpty && !kIsWeb) {
+      throw StateError(
+        'API_BASE_URL is not configured for this build; falling back to offline checks.',
+      );
+    }
+    final uri = Uri.parse('$normalizedBase/api/check');
     final resp = await _client
         .post(
           uri,

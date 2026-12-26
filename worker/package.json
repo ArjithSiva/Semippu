@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "sync:content": "node scripts/sync-content.mjs",
+    "deploy:dry-run": "node scripts/sync-content.mjs && wrangler deploy --dry-run",
+    "deploy": "node scripts/sync-content.mjs && wrangler deploy",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/locale/app_strings.dart';
 import '../../app/theme/metro_tokens.dart';
 import '../../shared/widgets/poster_card.dart';
 
@@ -65,8 +66,9 @@ class _HelpScreenState extends State<HelpScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.metro;
+    final s = AppStrings.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Help & First 60 Minutes')),
+      appBar: AppBar(title: Text(s.helpTitle)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Center(
@@ -113,14 +115,14 @@ class _HelpScreenState extends State<HelpScreen> {
                         children: [
                           Expanded(
                             child: Text(
-                              'First 60 Minutes If Scammed',
+                              s.helpHeading,
                               style:
                                   Theme.of(context).textTheme.headlineMedium,
                             ),
                           ),
                           TextButton(
                             onPressed: _resetChecklist,
-                            child: const Text('Reset'),
+                            child: Text(s.resetLabel),
                           ),
                         ],
                       ),
