@@ -3,16 +3,22 @@
 Running log of decisions, risks, and reminders. Update with every change.
 
 ## Locked Decisions (Phase 0 Approval)
-- **Visual design:** Switched from `Tangerine chat` to **Metro Poster** (bold civic-transit neo-brutalism). Bundle `Baloo Thambi 2` and `Hind Madurai` TTF files inside `app/assets/fonts/` so Tamil and Latin text work offline in the Android APK.
+- **Visual design:** Switched from `Tangerine chat` to **Metro Poster** (bold civic-transit neo-brutalism). Bundled `BalooThambi2-Variable.ttf` and `HindMadurai-{Regular,Medium,SemiBold,Bold}.ttf` (with OFL licenses) inside `app/assets/fonts/` so Tamil and Latin text work offline in the Android APK.
 - **Hosting:** Switched from separate Cloudflare Pages + Worker to **Cloudflare Workers with Static Assets** (single same-origin deployment for Flutter web, versioned JSONs, and `/api/*` Groq proxy).
-- **State management:** **Riverpod 3.x** only (`Notifier` / `AsyncNotifier` / `Ref` + `ref.mounted`). Do not use legacy `StateNotifierProvider`, `StateProvider`, or `ChangeNotifierProvider`.
+- **State management:** **Riverpod 3.x** (`3.5.0`) only (`Notifier` / `AsyncNotifier` / `Ref` + `ref.mounted`). Do not use legacy `StateNotifierProvider`, `StateProvider`, or `ChangeNotifierProvider`.
 - **Budget preset:** Default **50 / 30 / 20** (Needs / Wants / Savings), editable with student-friendly categories. Pure Dart math only.
 - **Offline-only checker:** If a user declines online AI consent (or is offline), keep the message checker usable with deterministic Dart URL / look-alike / shortened-link checks and state clearly that AI text analysis is off.
 - **Groq model:** Keep `GROQ_MODEL` strictly configurable via Worker environment variable; never hardcode a model ID in code. Select the production model during Phase 3 accuracy evaluation.
 
-## Current Blockers / Pre-requisites
-- **Flutter SDK not yet installed on this machine** (`flutter` and `dart` were not found on `PATH`). Install Flutter 3.50.x + Android build tools and verify `flutter doctor` before scaffolding `app/`.
-- **`wrangler` not yet installed** — will be added locally in `worker/package.json` during Phase 3.
+## Flutter 3.50 Gotchas
+- Flutter `3.50.4` formally deprecates `package:flutter/material.dart` and `package:flutter/cupertino.dart` in favor of standalone **`material_ui`** (`1.1.0`) and `cupertino_ui`. All app files import `package:material_ui/material_ui.dart`.
+- **Localization delegates:** Do **not** import `GlobalMaterialLocalizations` from both `flutter_localizations` and `material_ui` — it causes an ambiguous import error. Use `localizationsDelegates: GlobalMaterialLocalizations.delegates` directly from `package:material_ui/material_ui.dart` (also avoids the deprecated `GlobalCupertinoLocalizations` warning from `flutter_localizations`).
+
+## Current Toolchain Status (`flutter doctor -v`)
+- **Flutter:** `3.50.4` (stable) at `D:\Project\flutter`, Dart `3.14.4` — `[√]`
+- **Chrome (Web):** `Google Chrome 159.0.8154.113` — `[√]`
+- **Android toolchain:** `[X]` Android SDK not yet installed (needed before Phase 4 APK builds; `app/android/` is already scaffolded).
+- **`wrangler`:** Not yet installed (will be added locally in `worker/package.json` during Phase 3).
 
 ## Privacy & Safety Reminders
 - Never store or log raw user messages in the app or Worker.

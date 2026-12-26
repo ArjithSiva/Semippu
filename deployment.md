@@ -18,23 +18,26 @@ Before pointing production traffic at Groq:
 2. Enable **Zero Data Retention (ZDR)** so inputs/outputs are not retained even for reliability/abuse logs.
 3. Note: ZDR restricts Batch Processing and Fine-Tuning, neither of which Semippu uses.
 
-### Build & Deploy Steps (wired in Phases 3–4)
+### Build & Verification Commands (Foundation verified)
 ```powershell
-# 1. Build Flutter Web (from app/)
+# From d:\Project\SEMIPPU\app
+flutter pub get
+flutter analyze
+flutter test
 flutter build web --release
-
-# 2. Copy versioned content JSONs into the static assets folder if separate
-# 3. Deploy unified Worker + Static Assets (from worker/)
-npx wrangler deploy
 ```
+
+Output lands in `app/build/web/`, which will be mapped as `assets.directory` in `worker/wrangler.toml` during Phase 3.
 
 > Local dev note: Keep local Worker secrets in `worker/.dev.vars` (gitignored). Copy from `worker/.dev.vars.example` once created in Phase 3.
 
 ## 2. Android APK (GitHub Releases)
-1. Bundle `Baloo Thambi 2` and `Hind Madurai` TTFs under `app/assets/fonts/` so offline Tamil & English rendering works with zero network dependency.
-2. Build release APK (wired in Phase 4):
+1. **Prerequisite:** Install Android Studio + Android SDK Command-line Tools and run `flutter doctor --android-licenses` until `flutter doctor -v` shows Android toolchain green.
+2. `BalooThambi2-Variable.ttf` and `HindMadurai-{Regular,Medium,SemiBold,Bold}.ttf` are already bundled under `app/assets/fonts/` and declared in `app/pubspec.yaml` so offline Tamil & English rendering works with zero network dependency.
+3. Build release APK (wired in Phase 4):
    ```powershell
+   cd app
    flutter build apk --release
    ```
-3. Keep any signing keystore and `key.properties` strictly local / in CI secrets (already gitignored).
-4. Upload the signed APK as an asset on a versioned GitHub Release.
+4. Keep any signing keystore and `key.properties` strictly local / in CI secrets (already gitignored).
+5. Upload the signed APK as an asset on a versioned GitHub Release.

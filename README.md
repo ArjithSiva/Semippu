@@ -4,14 +4,23 @@ A zero-account, zero-database personal budgeting and scam-spotting app built for
 
 ## Status
 - **Phase 0:** Complete (Git initialized, audit done, 3 design previews created, **Metro Poster** design and **Cloudflare Workers with Static Assets** architecture approved).
-- **Foundation (Docs):** Complete (`AGENTS.md`, `README.md`, `headsup.md`, `deployment.md`).
-- **Next:** Install Flutter 3.50.x + Android build tools locally and confirm `flutter doctor` is green before scaffolding `app/`.
+- **Foundation:** Complete — Flutter `app/` scaffolded (`web` + `android`), **Metro Poster** light/dark theme tokens, bundled `Baloo Thambi 2` & `Hind Madurai` TTFs, responsive `go_router` shell, Riverpod 3.x theme controller, pinch-zoom preserved in `web/index.html`, and stub screens for all 8 screens.
+- **Next:** Phase 1 — Onboarding (consent + profile), Home, Budget (`50 / 30 / 20` pure-Dart math + `CustomPainter` allocation bar), and Help.
 
 ## Design & Tech Stack
-- **Design:** **Metro Poster** — Newsprint `#F5F3EC`, Cobalt Signal `#1B4FD8`, Vermilion `#D92B2B`, Marigold `#FFD12A`, Ink Black `#141414` (+ dark mode). Bundled **`Baloo Thambi 2`** (headings) & **`Hind Madurai`** (body) TTFs for offline English & Tamil rendering.
-- **App:** Flutter 3.50.x (Dart 3.14.x) + Riverpod 3.x (`Notifier` / `AsyncNotifier` / `Ref`) + `go_router`.
+- **Design:** **Metro Poster** — Newsprint `#F5F3EC`, Cobalt Signal `#1B4FD8`, Vermilion `#D92B2B`, Marigold `#FFD12A`, Ink Black `#141414`, Mint Receipt `#1E8755` (+ dark mode tokens). Bundled **`Baloo Thambi 2`** (variable TTF) & **`Hind Madurai`** (400/500/600/700 TTFs) in `app/assets/fonts/` for offline English & Tamil rendering.
+- **App:** Flutter `3.50.4` (Dart `3.14.4`) + standalone **`material_ui` `1.1.0`** + Riverpod `3.5.0` (`Notifier` / `NotifierProvider`) + `go_router` `18.2.1` + `shared_preferences` `2.5.6` + `http` `1.7.0` + `flutter_animate` `4.5.2` + `intl` `0.20.3`.
 - **Hosting & AI:** **Cloudflare Workers with Static Assets** (Flutter web build + versioned JSON content + `/api/*` Groq proxy with Zero Data Retention).
 - **Mobile:** Android APK distributed via GitHub Releases.
+
+## Local Setup & Verification Commands
+```powershell
+cd app
+flutter pub get
+flutter analyze
+flutter test
+flutter build web --release
+```
 
 ## Key Rules
 - No accounts, no cloud DB, no logging of personal input.
@@ -27,3 +36,4 @@ A zero-account, zero-database personal budgeting and scam-spotting app built for
 - [headsup.md](headsup.md) — running notes, decisions, and gotchas
 - [deployment.md](deployment.md) — Cloudflare Workers with Static Assets + Groq ZDR + APK guide
 - [design-preview/index.html](design-preview/index.html) — Phase 0 interactive design preview
+- [app/](app/) — Flutter web + Android app
