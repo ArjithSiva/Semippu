@@ -18,16 +18,28 @@ Before pointing production traffic at Groq:
 2. Enable **Zero Data Retention (ZDR)** so inputs/outputs are not retained even for reliability/abuse logs.
 3. Note: ZDR restricts Batch Processing and Fine-Tuning, neither of which Semippu uses.
 
-### Build & Verification Commands (Foundation, Phase 1 & Phase 2)
+### Build & Verification Commands (Foundation through Phase 3)
 ```powershell
-# From d:\Project\SEMIPPU\app
+# 1. Flutter app tests + Web release build (from d:\Project\SEMIPPU\app)
 flutter pub get
 flutter analyze
 flutter test
 flutter build web --release
+
+# 2. Worker typecheck + Vitest suite (from d:\Project\SEMIPPU\worker)
+npm install
+npm test
+npm run typecheck
+
+# 3. Local same-origin Worker + Static Assets dev (copy .dev.vars.example -> .dev.vars first)
+npx wrangler dev
+
+# 4. Deploy to Cloudflare Workers with Static Assets
+npx wrangler secret put GROQ_API_KEY
+npx wrangler deploy
 ```
 
-Versioned public JSON content lives in `content/` (and bundled under `app/assets/content/` for offline first-run). In Phase 3, Cloudflare Workers with Static Assets will serve both `app/build/web/` and `/content/*` from the same origin.
+`worker/wrangler.jsonc` maps `assets.directory` to `../app/build/web` with `run_worker_first: ["/api/*"]`, serving Flutter web assets, `/content/*` JSONs, and `/api/check` from one same-origin deployment.
 
 Output lands in `app/build/web/`, which will be mapped as `assets.directory` in `worker/wrangler.toml` during Phase 3.
 

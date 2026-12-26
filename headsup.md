@@ -10,6 +10,16 @@ Running log of decisions, risks, and reminders. Update with every change.
 - **Offline-only checker:** If a user declines online AI consent (or is offline), keep the message checker usable with deterministic Dart URL / look-alike / shortened-link checks and state clearly that AI text analysis is off.
 - **Groq model:** Keep `GROQ_MODEL` strictly configurable via Worker environment variable; never hardcode a model ID in code. Select the production model during Phase 3 accuracy evaluation.
 
+## Phase 3 Implementation Notes
+- **Client-side masking before network:** `message_masker.dart` replaces UPI IDs, currency amounts, 12+ digit card/account/Aadhaar-like sequences, Indian mobile numbers, 10-digit numbers, and contextual OTP/PIN codes with `[UPI_ID]`, `[AMOUNT]`, `[NUMBER]`, `[PHONE]`, `[OTP]` before any `/api/check` request.
+- **Deterministic link inspection:** `link_checker.dart` flags shorteners, Punycode (`xn--`), mixed-script homographs, IP URLs, `@` credential tricks, obfuscated `[.]` links, suspicious TLDs, non-HTTPS `http://`, and bank/UPI/courier/gov look-alikes.
+- **Strict `"safe"` guardrail:** Both `AiCheckResult.fromJson` (Dart) and `sanitizeCheckResult` (Worker) rewrite/reject accidental `"safe"` verdicts.
+- **Recommended current production Groq models for `GROQ_MODEL` (configured in env, never hardcoded):**
+  - `llama-3.3-70b-versatile` (strong reasoning for nuanced phishing/scam scripts)
+  - `llama-3.1-8b-instant` (lowest latency / highest throughput)
+  - `openai/gpt-oss-120b` / `openai/gpt-oss-20b` (reasoning alternatives)
+- **Zero logging:** `worker/src/index.ts` never calls `console.log` on request or response bodies.
+
 ## Phase 2 Implementation Notes
 - **Dual-path versioned content:** Source JSONs live in `content/` (served statically by Cloudflare Workers Static Assets later) with identical offline first-run copies bundled in `app/assets/content/` and declared in `app/pubspec.yaml`.
 - **Strict validation before caching:** `ContentRepository` parses & validates every remote JSON (including verifying every scenario flag substring exists inside its message) before caching public content in `shared_preferences`. Corrupted caches fall back cleanly to bundled assets.

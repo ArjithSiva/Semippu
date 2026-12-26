@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "semippu",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "../app/build/web",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}

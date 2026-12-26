@@ -179,6 +179,42 @@ void main() {
       expect(find.text('1 warning sign matched'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets(
+      'Checker masks numbers, runs offline Dart checks, and never labels safe',
+      (tester) async {
+        tester.view.physicalSize = const Size(360, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        await tester.pumpWidget(const ProviderScope(child: SemippuApp()));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Check'));
+        await tester.pumpAndSettle();
+
+        await tester.enterText(
+          find.byType(TextField),
+          'Call 9876543210, share OTP 123456 at bit.ly/kyc-demo',
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.textContaining('masked before sending'), findsOneWidget);
+
+        await tester.ensureVisible(find.text('Check Message'));
+        await tester.tap(find.text('Check Message'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('HIGH WARNING SIGNS'), findsOneWidget);
+        expect(find.text('LINKS DISABLED'), findsOneWidget);
+        expect(
+          find.textContaining('AI text analysis is OFF'),
+          findsOneWidget,
+        );
+        expect(find.textContaining('1930'), findsWidgets);
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 }
 

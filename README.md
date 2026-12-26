@@ -7,7 +7,23 @@ A zero-account, zero-database personal budgeting and scam-spotting app built for
 - **Foundation:** Complete — Flutter `app/` scaffolded (`web` + `android`), **Metro Poster** light/dark theme tokens, bundled `Baloo Thambi 2` & `Hind Madurai` TTFs, responsive `go_router` shell, Riverpod 3.x theme controller, pinch-zoom preserved in `web/index.html`, and stub screens for all 8 screens.
 - **Phase 1:** Complete — **Onboarding** (online AI ZDR disclosure + offline-only mode, student / first-earner profile, `INR ₹`, Tamil prep), **Home** dashboard hub, **Budget** (pure-Dart math, stateless in-memory + Reset, **Safe to spend today**, `50/30/20` + `Hostel/PG` + `At Home / 1st Job` + validated `Custom`, editable student line items, `CustomPainter` animated bar, **Impulse Check**, **EMI True Cost**, **Mini Sinking Fund**, **Emergency Buffer**), and **Help** (`1930`, `cybercrime.gov.in`, calm ephemeral **First 60 Minutes If Scammed** checklist).
 - **Phase 2:** Complete — **Versioned JSON content** (`content/manifest.json`, 10 lessons, 7 labelled practice scenarios with exact span markers, bundled in `app/assets/content/`), offline-first `ContentRepository` (Riverpod 3.x `AsyncNotifier`, strict validation before caching in `shared_preferences`), **Lessons** (topic filter + **UPI "Pay vs. Receive" PIN Sanity Check**), **Practice Chat** (permanent Practice banner, zero clickable links, post-answer animated **Scam Highlighter** with numbered reasons), **Score** breakdown, and **6-Tap Offline Scam Red-Flag Checklist** (never labels any message `"safe"`).
-- **Next:** Phase 3 — client-side number masking, deterministic Dart URL/look-alike/shortened-link checker, Cloudflare Worker Groq ZDR proxy (`worker/`), and evaluation accuracy report against labelled test dataset.
+- **Phase 3:** Complete — client-side **Privacy Masker** (`message_masker.dart`), deterministic **Link Checker** (`link_checker.dart`: shorteners, Punycode, mixed-script homographs, IP URLs, `@` tricks, obfuscated `[.]` links, look-alike bank/gov domains, `http://`), offline heuristic engine (`scam_eval_engine.dart`), same-origin **Cloudflare Worker with Static Assets** (`worker/src/index.ts`, `wrangler.jsonc`, Groq ZDR proxy, zero body logging, strict `"safe"` sanitization), live **Check a message** screen with masking preview & offline-only mode, and 28-item labelled evaluation dataset (`test_data/scam_checker_eval.v1.json`).
+- **Next:** Phase 4 — Tamil (`ta`) ARB & JSON localization, glyph/line-height audit, Android APK release build for GitHub Releases, and production Cloudflare deployment.
+
+## Local Evaluation Commands
+```powershell
+# Offline accuracy report (zero API key required)
+cd app
+flutter test test/scam_phase3_test.dart
+
+# Worker tests + typecheck
+cd ..\worker
+npm test
+npm run typecheck
+
+# Live Worker + Groq ZDR local dev (after copying .dev.vars.example -> .dev.vars)
+npx wrangler dev
+```
 
 ## Design & Tech Stack
 - **Design:** **Metro Poster** — Newsprint `#F5F3EC`, Cobalt Signal `#1B4FD8`, Vermilion `#D92B2B`, Marigold `#FFD12A`, Ink Black `#141414`, Mint Receipt `#1E8755` (+ dark mode tokens). Bundled **`Baloo Thambi 2`** (variable TTF) & **`Hind Madurai`** (400/500/600/700 TTFs) in `app/assets/fonts/` for offline English & Tamil rendering.
