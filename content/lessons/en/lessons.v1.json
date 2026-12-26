@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "locale": "en",
+  "lessons": [
+    {
+      "id": "budget-fundamentals",
+      "topic": "budgeting",
+      "title": "Budgeting Basics: 50 / 30 / 20",
+      "summary": "Split every stipend or salary into Needs, Wants, and Savings before casual spending starts.",
+      "readMinutes": 2,
+      "dos": [
+        "Start with actual money that lands in your bank account.",
+        "Subtract fixed bills (rent, mess, bus pass) first.",
+        "Adjust the split to match hostel life (for example 60 / 25 / 15)."
+      ],
+      "donts": [
+        "Do not plan around bonuses or promised reimbursements.",
+        "Do not leave savings only as whatever happens to be left at month end."
+      ],
+      "takeaway": "A simple written split beats guessing from your bank balance."
+    },
+    {
+      "id": "take-home-vs-ctc",
+      "topic": "budgeting",
+      "title": "Take-Home Pay vs. CTC",
+      "summary": "Your offer letter CTC is larger than the monthly amount deposited in your bank account.",
+      "readMinutes": 2,
+      "dos": [
+        "Build your rent and EMI limits from monthly in-hand (take-home) pay.",
+        "Read payslip deductions like PF, professional tax, and insurance clearly."
+      ],
+      "donts": [
+        "Do not divide annual CTC by 12 and treat it as spendable cash.",
+        "Do not commit to long EMIs in your first month before seeing a full payslip."
+      ],
+      "takeaway": "Budget on in-hand rupees, never on headline CTC."
+    },
+    {
+      "id": "emergency-buffer",
+      "topic": "budgeting",
+      "title": "Emergency Buffers (Needs Only)",
+      "summary": "Set a 3- or 6-month target based strictly on essential monthly expenses.",
+      "readMinutes": 2,
+      "dos": [
+        "Multiply your monthly Needs (not total income) by 3 or 6.",
+        "Keep irregular annual expenses in a separate monthly sinking fund."
+      ],
+      "donts": [
+        "Do not expect risky schemes to replace a calm emergency buffer.",
+        "Do not get discouraged if your first monthly step is small."
+      ],
+      "takeaway": "This is pure expense math—never a recommendation for an investment product."
+    },
+    {
+      "id": "upi-qr-traps",
+      "topic": "scam_defense",
+      "title": "UPI & QR Receive Traps",
+      "summary": "Entering a UPI PIN or scanning a QR code always sends money OUT—never in.",
+      "readMinutes": 2,
+      "dos": [
+        "Remember: to receive money, you never need to enter your UPI PIN.",
+        "Read the full screen prompt (Pay vs. Request) before tapping confirm."
+      ],
+      "donts": [
+        "Do not scan a buyer's QR code to receive a refund, rent deposit, or sale payout.",
+        "Do not approve a collect request when someone says it is a test credit."
+      ],
+      "takeaway": "No PIN is ever required to receive money in your account."
+    },
+    {
+      "id": "fake-job-internship-fees",
+      "topic": "scam_defense",
+      "title": "Fake Internship & Job Fee Scams",
+      "summary": "Legitimate employers pay you—they do not demand registration, laptop, or task deposits.",
+      "readMinutes": 2,
+      "dos": [
+        "Verify internships directly on the company's official careers page.",
+        "Check if the recruiter email matches the real company domain."
+      ],
+      "donts": [
+        "Do not pay refundable security deposits to unlock offer letters.",
+        "Do not complete paid prepaid tasks to withdraw commission."
+      ],
+      "takeaway": "If a job asks you to pay first to earn later, stop and verify."
+    },
+    {
+      "id": "bank-kyc-impersonation",
+      "topic": "scam_defense",
+      "title": "Bank & KYC Impersonation",
+      "summary": "Scammers create panic with account-block deadlines to push you off official apps.",
+      "readMinutes": 2,
+      "dos": [
+        "Open your bank's official app yourself or call the number on the back of your card.",
+        "Check alerts independently when you see sudden suspension warnings."
+      ],
+      "donts": [
+        "Do not click SMS links claiming your PAN, KYC, or stipend account expires tonight.",
+        "Do not trust a caller ID just because it shows a bank's name."
+      ],
+      "takeaway": "Real banks resolve KYC inside official channels without frantic countdowns."
+    },
+    {
+      "id": "otp-screen-share",
+      "topic": "scam_defense",
+      "title": "OTP & Screen-Share Traps",
+      "summary": "Sharing an OTP or installing a remote-control app hands over your session.",
+      "readMinutes": 2,
+      "dos": [
+        "Read the exact SMS text to see what action an OTP authorizes.",
+        "Hang up immediately if a caller asks you to share your screen for support."
+      ],
+      "donts": [
+        "Do not read out a 6-digit code to anyone on a phone call or chat.",
+        "Do not install third-party APK files or screen-sharing apps sent over chat."
+      ],
+      "takeaway": "Your OTP is your signature—never share it with anyone."
+    },
+    {
+      "id": "lookalike-shortened-links",
+      "topic": "scam_defense",
+      "title": "Look-Alike & Shortened Links",
+      "summary": "Shorteners hide the real destination, and look-alike domains swap subtle letters.",
+      "readMinutes": 2,
+      "dos": [
+        "Read the main domain right before the first single slash (/).",
+        "Type official websites directly in your browser instead of tapping chat links."
+      ],
+      "donts": [
+        "Do not trust a link only because it starts with https:// or shows a padlock.",
+        "Do not log in after following shortened links from unknown senders."
+      ],
+      "takeaway": "Always inspect the real domain independently before opening a link."
+    },
+    {
+      "id": "parcel-authority-scams",
+      "topic": "scam_defense",
+      "title": "Parcel, Customs & Authority Scams",
+      "summary": "Sudden video calls claiming illegal parcels or arrest warrants rely on fear and isolation.",
+      "readMinutes": 2,
+      "dos": [
+        "Pause and tell a trusted family member, friend, or mentor before acting.",
+        "Remember that real agencies do not run video-call interrogations or ask for transfers."
+      ],
+      "donts": [
+        "Do not transfer money to clear a parcel or avoid a threatened warrant.",
+        "Do not stay locked alone on a call when pressured to stay quiet."
+      ],
+      "takeaway": "Secrecy plus fear of arrest is a classic intimidation script."
+    },
+    {
+      "id": "guaranteed-returns-traps",
+      "topic": "scam_defense",
+      "title": "Guaranteed Daily Return Traps",
+      "summary": "Promises of fixed, effortless, or doubled returns in chat groups hide high-risk scams.",
+      "readMinutes": 2,
+      "dos": [
+        "Pause whenever strangers share profit screenshots and urge fast deposits.",
+        "Seek independent official information rather than chat group testimonials."
+      ],
+      "donts": [
+        "Do not join WhatsApp or Telegram investment groups promising guaranteed payouts.",
+        "Do not pay extra tax or unlock fees to withdraw fake dashboard profits."
+      ],
+      "takeaway": "Guaranteed high returns with zero risk do not exist."
+    }
+  ]
+}

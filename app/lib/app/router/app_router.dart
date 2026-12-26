@@ -2,10 +2,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/budget/budget_screen.dart';
+import '../../features/checker/checker_screen.dart';
 import '../../features/help/help_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/lessons/lessons_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
-import '../../features/stubs/stub_screens.dart';
+import '../../features/practice/practice_screen.dart';
+import '../../features/score/score_screen.dart';
 import '../../shared/widgets/app_shell.dart';
 import '../theme/metro_tokens.dart';
 
@@ -63,7 +66,7 @@ GoRouter createAppRouter() {
               GoRoute(
                 path: '/lessons',
                 pageBuilder: (context, state) =>
-                    _metroPage(state, const LessonsStubScreen(), context),
+                    _metroPage(state, const LessonsScreen(), context),
               ),
             ],
           ),
@@ -72,7 +75,7 @@ GoRouter createAppRouter() {
               GoRoute(
                 path: '/practice',
                 pageBuilder: (context, state) =>
-                    _metroPage(state, const PracticeChatStubScreen(), context),
+                    _metroPage(state, const PracticeChatScreen(), context),
               ),
             ],
           ),
@@ -81,7 +84,7 @@ GoRouter createAppRouter() {
               GoRoute(
                 path: '/check',
                 pageBuilder: (context, state) =>
-                    _metroPage(state, const CheckerStubScreen(), context),
+                    _metroPage(state, const CheckerScreen(), context),
               ),
             ],
           ),
@@ -95,7 +98,7 @@ GoRouter createAppRouter() {
       GoRoute(
         path: '/score',
         pageBuilder: (context, state) =>
-            _metroPage(state, const ScoreStubScreen(), context),
+            _metroPage(state, const ScoreScreen(), context),
       ),
       GoRoute(
         path: '/help',

@@ -10,6 +10,12 @@ Running log of decisions, risks, and reminders. Update with every change.
 - **Offline-only checker:** If a user declines online AI consent (or is offline), keep the message checker usable with deterministic Dart URL / look-alike / shortened-link checks and state clearly that AI text analysis is off.
 - **Groq model:** Keep `GROQ_MODEL` strictly configurable via Worker environment variable; never hardcode a model ID in code. Select the production model during Phase 3 accuracy evaluation.
 
+## Phase 2 Implementation Notes
+- **Dual-path versioned content:** Source JSONs live in `content/` (served statically by Cloudflare Workers Static Assets later) with identical offline first-run copies bundled in `app/assets/content/` and declared in `app/pubspec.yaml`.
+- **Strict validation before caching:** `ContentRepository` parses & validates every remote JSON (including verifying every scenario flag substring exists inside its message) before caching public content in `shared_preferences`. Corrupted caches fall back cleanly to bundled assets.
+- **Practice chat safety:** `ScamMessageText` uses strictly non-interactive `SelectableText` / `TextSpan`s — zero `TapGestureRecognizer`s and zero `launchUrl` calls. Highlights stay hidden until after the user picks a choice.
+- **No `"safe"` verdict:** Both the "verify before acting" scenario and the 6-tap offline checklist explicitly state that zero warning signs never prove a message is `"safe"`.
+
 ## Phase 1 Implementation Notes
 - **Stateless in-memory defaults:** Onboarding, Budget, and Help checklist hold state in memory (`Notifier` / local widget state) with explicit `Reset` actions — zero personal input persisted or logged.
 - **Exact rupee rounding:** `computeBudgetAllocation()` uses largest-remainder integer rounding so `needsAmount + wantsAmount + savingsAmount == income` always holds exactly when percentages total 100%.

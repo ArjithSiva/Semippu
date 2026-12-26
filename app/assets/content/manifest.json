@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-26",
+  "locales": {
+    "en": {
+      "lessonsVersion": 1,
+      "lessonsFile": "lessons/en/lessons.v1.json",
+      "scenariosVersion": 1,
+      "scenariosFile": "scenarios/en/scenarios.v1.json"
+    }
+  }
+}

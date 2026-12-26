@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "locale": "en",
+  "scenarios": [
+    {
+      "id": "sc-stipend-kyc",
+      "channel": "SMS (Practice)",
+      "senderLabel": "Unknown sender · Invented example",
+      "message": "Alert: Your student bank account will be blocked in 2 hours unless you update KYC at bit.ly/kyc-demo-check. Share the 6-digit OTP to keep it active.",
+      "expectedChoice": "likely_scam",
+      "relatedLessonIds": ["bank-kyc-impersonation", "lookalike-shortened-links", "otp-screen-share"],
+      "choices": [
+        { "id": "likely_scam", "label": "High warning signs" },
+        { "id": "verify_first", "label": "Verify independently" },
+        { "id": "unsure", "label": "Not sure yet" }
+      ],
+      "flags": [
+        {
+          "match": "blocked in 2 hours",
+          "reason": "Creates urgent panic so you rush instead of checking your bank app directly."
+        },
+        {
+          "match": "bit.ly/kyc-demo-check",
+          "reason": "Shortened link hides the real destination domain. Disabled here in practice mode."
+        },
+        {
+          "match": "Share the 6-digit OTP",
+          "reason": "Genuine banks never ask you to share a one-time code to stop account suspension."
+        }
+      ],
+      "takeaway": "Close the SMS and open your official bank app independently to check for any alerts."
+    },
+    {
+      "id": "sc-upi-qr-refund",
+      "channel": "Chat (Practice)",
+      "senderLabel": "Marketplace buyer · Invented example",
+      "message": "I am sending ₹1,800 for your used textbook. Open your UPI app, scan this QR code, and enter your UPI PIN to receive the money right now.",
+      "expectedChoice": "likely_scam",
+      "relatedLessonIds": ["upi-qr-traps"],
+      "choices": [
+        { "id": "likely_scam", "label": "High warning signs" },
+        { "id": "verify_first", "label": "Verify independently" },
+        { "id": "unsure", "label": "Not sure yet" }
+      ],
+      "flags": [
+        {
+          "match": "scan this QR code, and enter your UPI PIN to receive",
+          "reason": "Scanning a QR code and entering your UPI PIN always sends money OUT—never receives it."
+        }
+      ],
+      "takeaway": "You never enter a UPI PIN to receive money from anyone."
+    },
+    {
+      "id": "sc-internship-deposit",
+      "channel": "WhatsApp (Practice)",
+      "senderLabel": "Recruiter contact · Invented example",
+      "message": "Congrats! Remote internship confirmed, ₹18,000/month. Please move to Telegram and pay a refundable ₹999 registration fee today to reserve your seat.",
+      "expectedChoice": "likely_scam",
+      "relatedLessonIds": ["fake-job-internship-fees"],
+      "choices": [
+        { "id": "likely_scam", "label": "High warning signs" },
+        { "id": "verify_first", "label": "Verify independently" },
+        { "id": "unsure", "label": "Not sure yet" }
+      ],
+      "flags": [
+        {
+          "match": "move to Telegram",
+          "reason": "Pulling you onto unverified chat apps makes it harder to trace the recruiter."
+        },
+        {
+          "match": "pay a refundable ₹999 registration fee",
+          "reason": "Legitimate internships do not charge fees or deposits to issue offer letters."
+        }
+      ],
+      "takeaway": "Verify every internship on the company's official careers page before sharing documents."
+    },
+    {
+      "id": "sc-lookalike-link",
+      "channel": "Email (Practice)",
+      "senderLabel": "Support notice · Invented example",
+      "message": "Action required: unusual login detected on your mailbox. Confirm your password at mybank-secure-login-example.info/reset before midnight.",
+      "expectedChoice": "likely_scam",
+      "relatedLessonIds": ["lookalike-shortened-links", "bank-kyc-impersonation"],
+      "choices": [
+        { "id": "likely_scam", "label": "High warning signs" },
+        { "id": "verify_first", "label": "Verify independently" },
+        { "id": "unsure", "label": "Not sure yet" }
+      ],
+      "flags": [
+        {
+          "match": "mybank-secure-login-example.info/reset",
+          "reason": "Look-alike extra words and an unfamiliar domain ending disguise a non-official site."
+        },
+        {
+          "match": "before midnight",
+          "reason": "Short deadline pressure discourages pausing to inspect the real domain."
+        }
+      ],
+      "takeaway": "Never sign in from a link in an email—type the official address yourself."
+    },
+    {
+      "id": "sc-parcel-authority",
+      "channel": "Message (Practice)",
+      "senderLabel": "Courier alert · Invented example",
+      "message": "Your parcel is seized by customs. Do not tell anyone. Join our video call immediately and transfer ₹5,000 verification deposit to avoid legal action.",
+      "expectedChoice": "likely_scam",
+      "relatedLessonIds": ["parcel-authority-scams"],
+      "choices": [
+        { "id": "likely_scam", "label": "High warning signs" },
+        { "id": "verify_first", "label": "Verify independently" },
+        { "id": "unsure", "label": "Not sure yet" }
+      ],
+      "flags": [
+        {
+          "match": "Do not tell anyone",
+          "reason": "Isolation stops you from asking a trusted friend or family member."
+        },
+        {
+          "match": "transfer ₹5,000 verification deposit",
+          "reason": "Official agencies do not demand instant deposits over calls to cancel legal action."
+        }
+      ],
+      "takeaway": "Pause, speak to someone you trust, and ignore intimidation transfer demands."
+    },
+    {
+      "id": "sc-guaranteed-returns",
+      "channel": "Group Chat (Practice)",
+      "senderLabel": "Admin post · Invented example",
+      "message": "Join our VIP task group! Guaranteed 20% daily return with zero risk. Deposit ₹2,000 now and withdraw double tonight—only 3 slots left!",
+      "expectedChoice": "likely_scam",
+      "relatedLessonIds": ["guaranteed-returns-traps"],
+      "choices": [
+        { "id": "likely_scam", "label": "High warning signs" },
+        { "id": "verify_first", "label": "Verify independently" },
+        { "id": "unsure", "label": "Not sure yet" }
+      ],
+      "flags": [
+        {
+          "match": "Guaranteed 20% daily return with zero risk",
+          "reason": "No legitimate opportunity promises guaranteed high daily returns with zero risk."
+        },
+        {
+          "match": "only 3 slots left!",
+          "reason": "Artificial scarcity pushes fast deposits before you can think calmly."
+        }
+      ],
+      "takeaway": "Leave chat groups pushing guaranteed returns or deposit-to-withdraw tasks."
+    },
+    {
+      "id": "sc-verify-college-notice",
+      "channel": "SMS (Practice)",
+      "senderLabel": "Dept Office · Invented example",
+      "message": "Reminder: Semester exam forms close on Friday. Please submit directly at the college exam cell counter during working hours. No links or fees are requested by SMS.",
+      "expectedChoice": "verify_first",
+      "relatedLessonIds": ["bank-kyc-impersonation", "lookalike-shortened-links"],
+      "choices": [
+        { "id": "likely_scam", "label": "High warning signs" },
+        { "id": "verify_first", "label": "Verify independently" },
+        { "id": "unsure", "label": "Not sure yet" }
+      ],
+      "flags": [],
+      "takeaway": "No classic scam warning signs are visible here, but Semippu never labels any message \"safe\"—always confirm on your official college noticeboard or portal."
+    }
+  ]
+}
