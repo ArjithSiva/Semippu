@@ -12,14 +12,14 @@ Students and first earners learn budgeting and spot scams. No accounts, no datab
 Onboarding, Home, Budget, Lessons, Practice chat, Score, Check a message, Help.
 
 ## Stack and hosting
-Flutter (Dart), Riverpod, Cloudflare Pages (web), Cloudflare Worker (AI), Groq, APK on GitHub Releases.
-Scenarios and lessons are versioned JSON files served by Pages: the app downloads updates and caches them, with a bundled copy for first run.
+Flutter (Dart), Riverpod 3.x (`Notifier` / `AsyncNotifier` / `Ref`), **Cloudflare Workers with Static Assets** (single same-origin deployment serving the Flutter web build, versioned JSONs, and `/api/*` Groq proxy), Groq (Zero Data Retention on), APK on GitHub Releases.
+Scenarios and lessons are versioned JSON files served statically by the Worker: the app downloads updates and caches them, with a bundled copy for first run.
 
 ## Rules
-Code does the sums and link checks. Hide numbers before sending text to AI. No investment advice. Never call a message "safe". Practice screens are always labelled, with no live links.
+Code does the sums (default Needs / Wants / Savings 50 / 30 / 20 preset, editable) and link checks. Hide numbers before sending text to AI. If a user declines online AI consent or is offline, keep the checker usable with deterministic Dart URL/look-alike/shortened-link checks and state clearly that AI text analysis is off. No investment advice. Never call a message "safe". Practice screens are always labelled, with no live links.
 
-## Design: Tangerine chat
-Tangerine #F26A1B with charcoal text, rani pink #B0175A, charcoal #262225, white, sunflower #FFC43D. Coiny headings, Pavanam text. Warning signs get marked on the fake message after you choose.
+## Design: Metro Poster (approved Phase 0)
+Bold civic-transit neo-brutalism: Newsprint `#F5F3EC`, Cobalt Signal `#1B4FD8`, Vermilion `#D92B2B`, Marigold `#FFD12A`, Ink Black `#141414`, Mint Receipt `#1E8755` (with matching dark-mode tokens). Crisp ink borders, flat offset shadows, high-contrast warning tags, zero generic Material 3 card defaults. Bundled **`Baloo Thambi 2`** headings + **`Hind Madurai`** body text in `assets/fonts/` (offline Tamil + Latin rendering). Warning signs get marked on the fake message after you choose.
 
 ## Phases
 0 design preview; 1 screens and budget maths; 2 content and practice; 3 Worker, checker and accuracy test; 4 Tamil, APK, deploy.
