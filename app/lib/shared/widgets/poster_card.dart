@@ -20,11 +20,10 @@ class PosterCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.metro;
+    final radius = BorderRadius.circular(MetroTokens.radiusMd);
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: color ?? c.surface,
-        borderRadius: BorderRadius.circular(MetroTokens.radiusMd),
-        border: Border.all(color: c.border, width: MetroTokens.borderWidth),
+        borderRadius: radius,
         boxShadow: [
           BoxShadow(
             color: c.shadow,
@@ -33,7 +32,15 @@ class PosterCard extends StatelessWidget {
           ),
         ],
       ),
-      child: Padding(padding: padding, child: child),
+      child: Material(
+        color: color ?? c.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: BorderSide(color: c.border, width: MetroTokens.borderWidth),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Padding(padding: padding, child: child),
+      ),
     );
   }
 }

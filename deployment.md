@@ -18,7 +18,7 @@ Before pointing production traffic at Groq:
 2. Enable **Zero Data Retention (ZDR)** so inputs/outputs are not retained even for reliability/abuse logs.
 3. Note: ZDR restricts Batch Processing and Fine-Tuning, neither of which Semippu uses.
 
-### Build & Verification Commands (Foundation verified)
+### Build & Verification Commands (Foundation & Phase 1)
 ```powershell
 # From d:\Project\SEMIPPU\app
 flutter pub get

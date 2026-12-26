@@ -16,7 +16,11 @@ Flutter (Dart), Riverpod 3.x (`Notifier` / `AsyncNotifier` / `Ref`), **Cloudflar
 Scenarios and lessons are versioned JSON files served statically by the Worker: the app downloads updates and caches them, with a bundled copy for first run.
 
 ## Rules
-Code does the sums (default Needs / Wants / Savings 50 / 30 / 20 preset, editable) and link checks. Hide numbers before sending text to AI. If a user declines online AI consent or is offline, keep the checker usable with deterministic Dart URL/look-alike/shortened-link checks and state clearly that AI text analysis is off. No investment advice. Never call a message "safe". Practice screens are always labelled, with no live links.
+Code does the sums (default Needs / Wants / Savings 50 / 30 / 20 preset, plus Hostel/PG 60/25/15, Living at Home / First Salary 30/30/40, and Custom 100%-validated split) and link checks. Student/first-earner tools included in Phase 1 (pure Dart, stateless in-memory + Reset): "Safe to spend today" (income minus fixed bills ÷ days left), Impulse Check, EMI / Fee True-Cost Calculator, Mini Sinking Fund, and 3/6-month Emergency Buffer target (Needs only). Help includes a calm "First 60 Minutes If Scammed" interactive checklist (resets on close, never logs data). Hide numbers before sending text to AI. If a user declines online AI consent or is offline, keep the checker usable with deterministic Dart URL/look-alike/shortened-link checks and state clearly that AI text analysis is off. No investment advice. Never call a message "safe". Practice screens are always labelled, with no live links.
+
+## Backlog (Phases 2–3)
+- UPI "Pay vs. Receive" PIN sanity check.
+- 6-tap offline scam red-flag checklist.
 
 ## Design: Metro Poster (approved Phase 0)
 Bold civic-transit neo-brutalism: Newsprint `#F5F3EC`, Cobalt Signal `#1B4FD8`, Vermilion `#D92B2B`, Marigold `#FFD12A`, Ink Black `#141414`, Mint Receipt `#1E8755` (with matching dark-mode tokens). Crisp ink borders, flat offset shadows, high-contrast warning tags, zero generic Material 3 card defaults. Bundled **`Baloo Thambi 2`** headings + **`Hind Madurai`** body text in `assets/fonts/` (offline Tamil + Latin rendering). Warning signs get marked on the fake message after you choose.

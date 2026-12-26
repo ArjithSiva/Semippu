@@ -10,6 +10,12 @@ Running log of decisions, risks, and reminders. Update with every change.
 - **Offline-only checker:** If a user declines online AI consent (or is offline), keep the message checker usable with deterministic Dart URL / look-alike / shortened-link checks and state clearly that AI text analysis is off.
 - **Groq model:** Keep `GROQ_MODEL` strictly configurable via Worker environment variable; never hardcode a model ID in code. Select the production model during Phase 3 accuracy evaluation.
 
+## Phase 1 Implementation Notes
+- **Stateless in-memory defaults:** Onboarding, Budget, and Help checklist hold state in memory (`Notifier` / local widget state) with explicit `Reset` actions — zero personal input persisted or logged.
+- **Exact rupee rounding:** `computeBudgetAllocation()` uses largest-remainder integer rounding so `needsAmount + wantsAmount + savingsAmount == income` always holds exactly when percentages total 100%.
+- **Division & negative guards:** All calculators (`budget_math.dart`) clamp negative inputs to `0`, guard `daysLeft <= 0`, `months <= 0`, `hourlyRate <= 0`, and `monthlySavings <= 0`, and never emit investment product advice.
+- **Phase 2–3 backlog added to `SEMIPPU_PLAN_v3.md`:** UPI "Pay vs. Receive" PIN sanity check + 6-tap offline scam red-flag checklist.
+
 ## Flutter 3.50 Gotchas
 - Flutter `3.50.4` formally deprecates `package:flutter/material.dart` and `package:flutter/cupertino.dart` in favor of standalone **`material_ui`** (`1.1.0`) and `cupertino_ui`. All app files import `package:material_ui/material_ui.dart`.
 - **Localization delegates:** Do **not** import `GlobalMaterialLocalizations` from both `flutter_localizations` and `material_ui` — it causes an ambiguous import error. Use `localizationsDelegates: GlobalMaterialLocalizations.delegates` directly from `package:material_ui/material_ui.dart` (also avoids the deprecated `GlobalCupertinoLocalizations` warning from `flutter_localizations`).

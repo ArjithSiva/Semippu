@@ -5,7 +5,8 @@ A zero-account, zero-database personal budgeting and scam-spotting app built for
 ## Status
 - **Phase 0:** Complete (Git initialized, audit done, 3 design previews created, **Metro Poster** design and **Cloudflare Workers with Static Assets** architecture approved).
 - **Foundation:** Complete — Flutter `app/` scaffolded (`web` + `android`), **Metro Poster** light/dark theme tokens, bundled `Baloo Thambi 2` & `Hind Madurai` TTFs, responsive `go_router` shell, Riverpod 3.x theme controller, pinch-zoom preserved in `web/index.html`, and stub screens for all 8 screens.
-- **Next:** Phase 1 — Onboarding (consent + profile), Home, Budget (`50 / 30 / 20` pure-Dart math + `CustomPainter` allocation bar), and Help.
+- **Phase 1:** Complete — **Onboarding** (online AI ZDR disclosure + offline-only mode, student / first-earner profile, `INR ₹`, Tamil prep), **Home** dashboard hub, **Budget** (pure-Dart math, stateless in-memory + Reset, **Safe to spend today**, `50/30/20` + `Hostel/PG` + `At Home / 1st Job` + validated `Custom`, editable student line items, `CustomPainter` animated bar, **Impulse Check**, **EMI True Cost**, **Mini Sinking Fund**, **Emergency Buffer**), and **Help** (`1930`, `cybercrime.gov.in`, calm ephemeral **First 60 Minutes If Scammed** checklist). Lessons, Practice chat, Score, and Check remain clean shells for Phases 2–3.
+- **Next:** Phase 2 — versioned JSON lessons & labelled practice scenarios, Practice Chat & animated Scam Highlighter (zero live links), Score screen, plus backlog items (UPI "Pay vs. Receive" PIN sanity check + 6-tap offline scam red-flag checklist).
 
 ## Design & Tech Stack
 - **Design:** **Metro Poster** — Newsprint `#F5F3EC`, Cobalt Signal `#1B4FD8`, Vermilion `#D92B2B`, Marigold `#FFD12A`, Ink Black `#141414`, Mint Receipt `#1E8755` (+ dark mode tokens). Bundled **`Baloo Thambi 2`** (variable TTF) & **`Hind Madurai`** (400/500/600/700 TTFs) in `app/assets/fonts/` for offline English & Tamil rendering.

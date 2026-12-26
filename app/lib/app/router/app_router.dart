@@ -1,6 +1,10 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/budget/budget_screen.dart';
+import '../../features/help/help_screen.dart';
+import '../../features/home/home_screen.dart';
+import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/stubs/stub_screens.dart';
 import '../../shared/widgets/app_shell.dart';
 import '../theme/metro_tokens.dart';
@@ -41,7 +45,7 @@ GoRouter createAppRouter() {
               GoRoute(
                 path: '/home',
                 pageBuilder: (context, state) =>
-                    _metroPage(state, const HomeStubScreen(), context),
+                    _metroPage(state, const HomeScreen(), context),
               ),
             ],
           ),
@@ -50,7 +54,7 @@ GoRouter createAppRouter() {
               GoRoute(
                 path: '/budget',
                 pageBuilder: (context, state) =>
-                    _metroPage(state, const BudgetStubScreen(), context),
+                    _metroPage(state, const BudgetScreen(), context),
               ),
             ],
           ),
@@ -86,7 +90,7 @@ GoRouter createAppRouter() {
       GoRoute(
         path: '/onboarding',
         pageBuilder: (context, state) =>
-            _metroPage(state, const OnboardingStubScreen(), context),
+            _metroPage(state, const OnboardingScreen(), context),
       ),
       GoRoute(
         path: '/score',
@@ -96,7 +100,7 @@ GoRouter createAppRouter() {
       GoRoute(
         path: '/help',
         pageBuilder: (context, state) =>
-            _metroPage(state, const HelpStubScreen(), context),
+            _metroPage(state, const HelpScreen(), context),
       ),
     ],
   );
