@@ -1,4 +1,4 @@
-package in.semippu.app
+package `in`.semippu.app
 
 import io.flutter.embedding.android.FlutterActivity
 
