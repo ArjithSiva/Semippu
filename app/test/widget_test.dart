@@ -52,8 +52,63 @@ void main() {
       expect(find.text('Semippu'), findsOneWidget);
       expect(find.byType(NavigationBar), findsOneWidget);
       expect(find.text('1930'), findsOneWidget);
+      expect(find.text('OFFLINE MATH'), findsOneWidget);
+      expect(find.text('OFFLINE GUIDE'), findsOneWidget);
+      expect(find.text('Open Lessons'), findsOneWidget);
+      expect(find.text('Start Practice'), findsOneWidget);
+      expect(find.text('Check Message'), findsOneWidget);
+      expect(find.textContaining('estimated on device'), findsOneWidget);
+      expect(find.text('PHASE 1 LIVE'), findsNothing);
+      expect(find.text('PHASE 2 SHELL'), findsNothing);
+      expect(find.text('View Shell'), findsNothing);
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets(
+      'Home 2x2 cards have equal row heights and AMOLED #000000 dark mode at 1280px',
+      (tester) async {
+        tester.view.physicalSize = const Size(1280, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              themeModeProvider.overrideWith(_DarkThemeModeNotifier.new),
+            ],
+            child: const SemippuApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final scaffold = tester.widget<Scaffold>(find.byType(Scaffold).first);
+        final theme = Theme.of(tester.element(find.byType(Scaffold).first));
+        expect(theme.scaffoldBackgroundColor, const Color(0xFF000000));
+        expect(theme.colorScheme.surface, const Color(0xFF000000));
+        expect(
+          theme.navigationBarTheme.backgroundColor,
+          const Color(0xFF000000),
+        );
+        expect(
+          theme.navigationRailTheme.backgroundColor,
+          const Color(0xFF000000),
+        );
+        expect(scaffold.body, isNotNull);
+
+        final budgetBox =
+            tester.getSize(find.byKey(const ValueKey('home-tile-budget')));
+        final lessonsBox =
+            tester.getSize(find.byKey(const ValueKey('home-tile-lessons')));
+        final practiceBox =
+            tester.getSize(find.byKey(const ValueKey('home-tile-practice')));
+        final checkBox =
+            tester.getSize(find.byKey(const ValueKey('home-tile-check')));
+
+        expect(budgetBox.height, closeTo(lessonsBox.height, 0.5));
+        expect(practiceBox.height, closeTo(checkBox.height, 0.5));
+        expect(tester.takeException(), isNull);
+      },
+    );
 
     testWidgets('Budget presets, CustomPainter, and tools at 1280px dark mode', (
       tester,

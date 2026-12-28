@@ -129,6 +129,29 @@ async function handleApiCheck(request: Request, env: Env): Promise<Response> {
 
   const locale = body.locale === "ta" ? "ta" : "en";
 
+  const payload: Record<string, unknown> = {
+    model,
+    temperature: 0.1,
+    max_completion_tokens: 700,
+    response_format: { type: "json_object" },
+    messages: [
+      {
+        role: "system",
+        content: `${SYSTEM_PROMPT}\nRespond in language code: ${locale}.`,
+      },
+      { role: "user", content: maskedMessage },
+    ],
+  };
+
+  if (model.startsWith("qwen/")) {
+    payload.reasoning_format = "hidden";
+    if (model === "qwen/qwen3.8-27b") {
+      payload.reasoning_effort = "none";
+    }
+  } else if (model.startsWith("openai/gpt-oss")) {
+    payload.include_reasoning = false;
+  }
+
   let groqResp: Response;
   try {
     // Zero logging of request or response message bodies.
@@ -138,18 +161,7 @@ async function handleApiCheck(request: Request, env: Env): Promise<Response> {
         authorization: `Bearer ${apiKey}`,
         "content-type": "application/json",
       },
-      body: JSON.stringify({
-        model,
-        temperature: 0.1,
-        response_format: { type: "json_object" },
-        messages: [
-          {
-            role: "system",
-            content: `${SYSTEM_PROMPT}\nRespond in language code: ${locale}.`,
-          },
-          { role: "user", content: maskedMessage },
-        ],
-      }),
+      body: JSON.stringify(payload),
     });
   } catch {
     return jsonResponse({ error: "Upstream AI request failed" }, 502);
@@ -166,10 +178,11 @@ async function handleApiCheck(request: Request, env: Env): Promise<Response> {
     const data = (await groqResp.json()) as {
       choices?: Array<{ message?: { content?: string } }>;
     };
-    const content = data.choices?.[0]?.message?.content;
-    if (!content) {
+    const rawContent = data.choices?.[0]?.message?.content;
+    if (!rawContent) {
       return jsonResponse({ error: "Empty AI response" }, 502);
     }
+    const content = rawContent.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
     const parsedModelJson = JSON.parse(content);
     return jsonResponse(sanitizeCheckResult(parsedModelJson), 200);
   } catch {

@@ -10,7 +10,7 @@ Architecture: **Cloudflare Workers with Static Assets** (single same-origin depl
    npx wrangler secret put GROQ_API_KEY
    npx wrangler secret put GROQ_MODEL
    ```
-   *(Current production model options: `llama-3.3-70b-versatile`, `llama-3.1-8b-instant`, `openai/gpt-oss-120b`, `openai/gpt-oss-20b`.)*
+   *(Current active model options: `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`. Deprecated Llama models and `qwen/qwen3.6-27b` are no longer supported.)*
 
 ## 2. Build & Deploy to Cloudflare Workers with Static Assets
 `worker/wrangler.jsonc` maps `assets.directory` to `../app/build/web`, sets `not_found_handling: "single-page-application"` for `go_router` deep links, and routes `/api/*` through `run_worker_first`.

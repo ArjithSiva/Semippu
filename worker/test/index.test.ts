@@ -93,4 +93,90 @@ describe("Semippu Worker /api/check", () => {
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(logSpy).not.toHaveBeenCalled();
   });
+
+  it("sends reasoning_format=hidden and reasoning_effort=none for qwen/qwen3.8-27b and strips stray <think>", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          choices: [
+            {
+              message: {
+                content:
+                  '<think>internal reasoning</think>{"riskLevel":"caution","reasons":["Shortened URL"],"highlightedPhrases":["bit.ly/x"],"nextSteps":["Verify via official app."]}',
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { "content-type": "application/json" } }
+      )
+    );
+
+    const req = new Request("https://semippu.test/api/check", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ maskedMessage: "Check bit.ly/x" }),
+    });
+
+    const resp = await worker.fetch(req, {
+      GROQ_API_KEY: "test-key",
+      GROQ_MODEL: "qwen/qwen3.8-27b",
+    });
+    expect(resp.status).toBe(200);
+    const data = (await resp.json()) as { riskLevel: string };
+    expect(data.riskLevel).toBe("caution");
+
+    const sentBody = JSON.parse(
+      (fetchSpy.mock.calls[0][1] as RequestInit).body as string
+    ) as Record<string, unknown>;
+    expect(sentBody.model).toBe("qwen/qwen3.8-27b");
+    expect(sentBody.max_completion_tokens).toBe(700);
+    expect(sentBody.max_tokens).toBeUndefined();
+    expect(sentBody.reasoning_format).toBe("hidden");
+    expect(sentBody.reasoning_effort).toBe("none");
+    expect(sentBody.include_reasoning).toBeUndefined();
+  });
+
+  it("sends include_reasoning=false and omits reasoning_format for openai/gpt-oss-120b", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  riskLevel: "no_obvious_flags",
+                  reasons: [],
+                  highlightedPhrases: [],
+                  nextSteps: ["Verify independently."],
+                }),
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { "content-type": "application/json" } }
+      )
+    );
+
+    const req = new Request("https://semippu.test/api/check", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ maskedMessage: "Dinner at 8pm" }),
+    });
+
+    const resp = await worker.fetch(req, {
+      GROQ_API_KEY: "test-key",
+      GROQ_MODEL: "openai/gpt-oss-120b",
+    });
+    expect(resp.status).toBe(200);
+
+    const sentBody = JSON.parse(
+      (fetchSpy.mock.calls[0][1] as RequestInit).body as string
+    ) as Record<string, unknown>;
+    expect(sentBody.model).toBe("openai/gpt-oss-120b");
+    expect(sentBody.max_completion_tokens).toBe(700);
+    expect(sentBody.max_tokens).toBeUndefined();
+    expect(sentBody.include_reasoning).toBe(false);
+    expect(sentBody.reasoning_format).toBeUndefined();
+    expect(sentBody.reasoning_effort).toBeUndefined();
+  });
 });

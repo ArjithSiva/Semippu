@@ -89,7 +89,7 @@ class HomeScreen extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Safe to spend today (pure Dart estimate)',
+                      'Safe to spend today (estimated on device)',
                       style: Theme.of(context)
                           .textTheme
                           .titleMedium
@@ -122,34 +122,42 @@ class HomeScreen extends ConsumerWidget {
                   final twoCol = constraints.maxWidth >= 560;
                   final tiles = [
                     _QuickTile(
-                      badge: 'PHASE 1 LIVE',
+                      key: const ValueKey('home-tile-budget'),
+                      badge: 'OFFLINE MATH',
                       title: 'Budget & Tools',
                       body:
                           '50/30/20, Hostel/PG, Custom split, Impulse Check, EMI true cost, Sinking Fund & Buffer.',
                       cta: 'Open Budget',
+                      stretch: twoCol,
                       onTap: () => context.go('/budget'),
                     ),
                     _QuickTile(
-                      badge: 'PHASE 2 SHELL',
+                      key: const ValueKey('home-tile-lessons'),
+                      badge: 'OFFLINE GUIDE',
                       title: '10 Lessons',
                       body: 'Short offline-first budgeting & scam-literacy guides.',
-                      cta: 'View Shell',
+                      cta: 'Open Lessons',
+                      stretch: twoCol,
                       onTap: () => context.go('/lessons'),
                     ),
                     _QuickTile(
+                      key: const ValueKey('home-tile-practice'),
                       badge: 'NO LIVE LINKS',
                       title: 'Practice Chat',
                       body:
                           'Labelled scam message practice with post-answer highlights.',
-                      cta: 'View Shell',
+                      cta: 'Start Practice',
+                      stretch: twoCol,
                       onTap: () => context.go('/practice'),
                     ),
                     _QuickTile(
+                      key: const ValueKey('home-tile-check'),
                       badge: 'OFFLINE-READY',
                       title: 'Check a Message',
                       body:
-                          'Never labels a message "safe". Deterministic link checks always on.',
-                      cta: 'View Shell',
+                          'Never labels a message "safe". On-device link checks always on.',
+                      cta: 'Check Message',
+                      stretch: twoCol,
                       onTap: () => context.go('/check'),
                     ),
                   ];
@@ -158,23 +166,38 @@ class HomeScreen extends ConsumerWidget {
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        for (final t in tiles) ...[
-                          t,
-                          const SizedBox(height: 14),
+                        for (var i = 0; i < tiles.length; i++) ...[
+                          tiles[i],
+                          if (i < tiles.length - 1) const SizedBox(height: 14),
                         ],
                       ],
                     );
                   }
 
-                  return Wrap(
-                    spacing: 14,
-                    runSpacing: 14,
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      for (final t in tiles)
-                        SizedBox(
-                          width: (constraints.maxWidth - 14) / 2,
-                          child: t,
+                      IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(child: tiles[0]),
+                            const SizedBox(width: 14),
+                            Expanded(child: tiles[1]),
+                          ],
                         ),
+                      ),
+                      const SizedBox(height: 14),
+                      IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(child: tiles[2]),
+                            const SizedBox(width: 14),
+                            Expanded(child: tiles[3]),
+                          ],
+                        ),
+                      ),
                     ],
                   );
                 },
@@ -238,11 +261,13 @@ class HomeScreen extends ConsumerWidget {
 
 class _QuickTile extends StatelessWidget {
   const _QuickTile({
+    super.key,
     required this.badge,
     required this.title,
     required this.body,
     required this.cta,
     required this.onTap,
+    this.stretch = false,
   });
 
   final String badge;
@@ -250,6 +275,7 @@ class _QuickTile extends StatelessWidget {
   final String body;
   final String cta;
   final VoidCallback onTap;
+  final bool stretch;
 
   @override
   Widget build(BuildContext context) {
@@ -274,6 +300,7 @@ class _QuickTile extends StatelessWidget {
                 .bodyMedium
                 ?.copyWith(color: c.inkMuted),
           ),
+          if (stretch) const Spacer(),
           const SizedBox(height: 12),
           OutlinedButton(onPressed: onTap, child: Text(cta)),
         ],

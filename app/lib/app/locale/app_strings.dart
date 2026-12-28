@@ -28,8 +28,8 @@ class AppStrings {
       ? 'ஒவ்வொரு ரூபாயையும் திட்டமிடுங்கள். மோசடியை முன்கூட்டியே அறியுங்கள்.'
       : 'Plan every rupee. Spot traps first.';
   String get homeHeroSub => isTamil
-      ? 'கணக்கு இல்லை, தரவுத்தளம் இல்லை. கணக்கீடும் இணைப்பு சோதனையும் Dart குறியீட்டில் மட்டுமே.'
-      : 'No accounts, no cloud database. Pure Dart math & link checks.';
+      ? 'கணக்கு இல்லை, தரவுத்தளம் இல்லை. கணக்கீடும் இணைப்பு சோதனையும் சாதனத்திலேயே நடக்கும்.'
+      : 'No accounts, no cloud database. On-device math & link checks.';
 
   // Budget & 4 calculators
   String get budgetBadge =>

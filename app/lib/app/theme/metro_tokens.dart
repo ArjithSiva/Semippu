@@ -39,17 +39,17 @@ class MetroTokens {
   static const Color mintReceipt = Color(0xFF1E8755);
   static const Color flagBgLight = Color(0xFFFDE5E5);
 
-  // Dark palette
-  static const Color carbon = Color(0xFF111214);
-  static const Color panel = Color(0xFF1C1E22);
-  static const Color panelAlt = Color(0xFF272A30);
+  // Dark palette (True AMOLED pure black)
+  static const Color carbon = Color(0xFF000000);
+  static const Color panel = Color(0xFF000000);
+  static const Color panelAlt = Color(0xFF0E0E0E);
   static const Color ivory = Color(0xFFF5F3EC);
   static const Color mutedDark = Color(0xFFC2C4C8);
   static const Color brightSignal = Color(0xFF7AA6FF);
   static const Color coralAlert = Color(0xFFFF7878);
   static const Color mintLight = Color(0xFF4ADE96);
-  static const Color flagBgDark = Color(0xFF3E1818);
-  static const Color shadowDark = Color(0x59FFD12A);
+  static const Color flagBgDark = Color(0xFF2B0E0E);
+  static const Color shadowDark = Color(0x803D3D3D);
 }
 
 @immutable

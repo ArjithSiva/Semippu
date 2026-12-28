@@ -76,7 +76,12 @@ class CheckerApiClient {
         'API_BASE_URL is not configured for this build; falling back to offline checks.',
       );
     }
-    final uri = Uri.parse('$normalizedBase/api/check');
+    final uri = Uri.tryParse('$normalizedBase/api/check');
+    if (uri == null || (normalizedBase.isNotEmpty && !uri.hasScheme)) {
+      throw StateError(
+        'API_BASE_URL is malformed; falling back to offline checks.',
+      );
+    }
     final resp = await _client
         .post(
           uri,

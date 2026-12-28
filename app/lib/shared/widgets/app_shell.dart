@@ -63,24 +63,25 @@ class AppShell extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 30,
-            height: 30,
+            width: 32,
+            height: 32,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: c.primary,
+              color: MetroTokens.cobaltSignal,
               borderRadius: BorderRadius.circular(MetroTokens.radiusSm),
               border: Border.all(
                 color: c.border,
                 width: MetroTokens.borderWidthThin,
               ),
             ),
-            child: Text(
+            child: const Text(
               '₹',
               style: TextStyle(
                 fontFamily: MetroTokens.displayFont,
-                fontSize: 17,
+                fontSize: 19,
                 fontWeight: FontWeight.w800,
-                color: c.onPrimary,
+                color: MetroTokens.marigold,
+                height: 1.0,
               ),
             ),
           ),
@@ -98,8 +99,9 @@ class AppShell extends ConsumerWidget {
             s.langToggleLabel,
             style: TextStyle(
               fontFamily: MetroTokens.displayFont,
-              fontSize: 15,
+              fontSize: s.isTamil ? 16 : 20,
               fontWeight: FontWeight.w800,
+              height: 1.0,
               color: c.ink,
             ),
           ),
