@@ -11,7 +11,7 @@
 ## Design System: Metro Poster
 - **Visual identity:** Bold civic-transit neo-brutalism — crisp ink borders (`2–2.5px`), flat offset shadows, high-contrast warning tags, zero generic Material 3 card defaults.
 - **Light mode tokens:** Newsprint `#F5F3EC`, Ink Black `#141414`, Cobalt Signal `#1B4FD8`, Vermilion `#D92B2B`, Marigold `#FFD12A`, Mint Receipt `#1E8755`, Surface `#FFFFFF`.
-- **Dark mode tokens:** Carbon `#111214`, Panel `#1C1E22`, Ivory `#F5F3EC`, Bright Signal `#7AA6FF`, Marigold `#FFD12A`, Coral Alert `#FF7878`, Mint Light `#4ADE96`.
+- **Dark mode tokens (True AMOLED):** Carbon `#000000`, Panel `#000000`, Panel Alt `#0E0E0E`, Ivory `#F5F3EC`, Bright Signal `#7AA6FF`, Marigold `#FFD12A`, Coral Alert `#FF7878`, Mint Light `#4ADE96`.
 - **Typography:** Bundle **`Baloo Thambi 2`** (headings) and **`Hind Madurai`** (body/UI) TTFs in `app/assets/fonts/` so Tamil and Latin glyphs render offline without network requests.
 - **Motion:** Core controls snappy (`<200ms`). Respect `MediaQuery.disableAnimationsOf(context)`. Use `flutter_animate` for staggered post-answer red-flag reveals and `TweenAnimationBuilder` / `CustomPainter` for the budget allocation bar.
 

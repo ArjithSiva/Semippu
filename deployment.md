@@ -2,6 +2,11 @@
 
 Architecture: **Cloudflare Workers with Static Assets** (single same-origin deployment) + **Android APK via GitHub Releases**.
 
+- **Live Web App:** `https://semippu.sec24ci016.workers.dev/#/home`
+- **Repository:** `https://github.com/arjithsiva/semippu.git`
+- **Spending Analysis Privacy:** All CSV parsing, rule-based categorization, and analytics run strictly client-side on-device; no new Worker routes or environment variables are needed. Opt-in "Remember on this device" stores compact structured JSON only in local `shared_preferences` (never raw CSV bytes).
+- **PWA & Flight-Mode Offline:** `app/web/manifest.json` (`Semippu`, standalone, `#F5F3EC` / `#1B4FD8`), `app/web/index.html` (`theme-color` light/dark, pinch-zoom preserved), and custom versioned service worker `app/web/sw.js` (`semippu-shell-v1.1.0`, precaches shell/fonts/icons/sample CSV/`/content/*` JSONs and explicitly bypasses `/api/*`). Note: Flutter `3.50.4`'s generated `flutter_service_worker.js` is a deprecation stub, so bump `CACHE_NAME` in `app/web/sw.js` on future web releases.
+
 ## 1. Enable Groq Zero Data Retention (ZDR) & Set Secrets
 1. Open **Groq Console → Data Controls** and turn **Zero Data Retention (ZDR)** **ON**.
 2. Set Worker secrets (never commit `.env` or `.dev.vars`):

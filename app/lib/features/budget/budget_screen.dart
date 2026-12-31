@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/locale/app_strings.dart';
@@ -98,6 +99,37 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
                             ? c.alertText
                             : c.onHighlight,
                       ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Entry card to dedicated /spending CSV analyzer (Option A)
+              PosterCard(
+                color: c.surfaceAlt,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      s.spendingEntryTitle,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      s.spendingEntrySub,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: c.inkMuted,
+                        height: s.isTamil ? 1.5 : 1.35,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                      onPressed: () => context.push('/spending'),
+                      icon: const Icon(Icons.analytics_outlined, size: 18),
+                      label: Text(s.spendingEntryButton),
                     ),
                   ],
                 ),

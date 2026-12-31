@@ -2,6 +2,44 @@
 
 Running log of decisions, risks, and reminders. Update with every change.
 
+## Spending Analysis Locked Decisions (2026-12-30)
+- **Live URL & Repo:** `https://semippu.sec24ci016.workers.dev/#/home` | `https://github.com/arjithsiva/semippu.git`.
+- **Navigation / Design:** **Option A** — dedicated `/spending` screen reached from Budget, Metro Poster theme, existing blue/yellow `₹` logo unchanged.
+- **Data source & format:** **CSV first** (SBI, HDFC, ICICI, Axis, Indian Bank / Canara layouts; preamble metadata & trailing summary rows skipped). PDF/binary/Excel files rejected clearly; PDF deferred as a separate optional phase.
+- **Persistence:** **Option 1** — in-memory by default, with an opt-in local-only "Remember on this device" toggle and a prominent **Delete all data** button that clears session, overrides, and saved toggle. Re-importing replaces the current dataset by default.
+- **Privacy / AI:** 100% pure-Dart on-device parsing, rule-based categorization (including `UPI/...` merchant extraction in Phase 2), and anomaly detection — **zero AI on transactions**.
+- **Anomaly threshold:** Top 5 debits + `>= 2.5x` category median or `>= 3x` overall median, with a short plain-language reason shown beside each flagged item.
+- **Dark mode tokens:** Aligned `AGENTS.md` to match the existing **True AMOLED `#000000`** tokens in `app/lib/app/theme/metro_tokens.dart`.
+- **File picker note:** Added `file_picker: ^13.6.3` (use `withData: true` / `bytes` so Web and Android behave identically).
+- **Phase 4 PWA note:** Verify the production web build ships an active service worker for PWA installability and true flight-mode reload on Cloudflare Workers.
+
+## Spending Analysis — Phase 4 Verification Notes
+- **Critical PWA finding & fix:** Flutter `3.50.4`'s generated `flutter_service_worker.js` (815 bytes) is only a deprecation stub that unregisters itself. Created `app/web/sw.js` (`semippu-shell-v1.1.0`) and registered it from `app/web/index.html`: precaches app shell, bundled TTF fonts, icons, sample CSV, and `/content/*` JSONs for true flight-mode reload, and explicitly **never caches `/api/*`**.
+- **Android compatibility audit (`android_file_picker 2.4.1`):** Zero storage permissions merged (only SAF `<queries>` intents: `GET_CONTENT`, `OPEN_DOCUMENT`, `OPEN_DOCUMENT_TREE`, `CREATE_DOCUMENT`); `compileSdk = flutter.compileSdkVersion`, `minSdk = 21`, Java 17 / Kotlin JVM 17, AGP 9 built-in Kotlin aware — matches `app/android/app/build.gradle.kts` and `.github/workflows/release-apk.yml`. `MainActivity.kt` keeps ``package `in`.semippu.app`` intact.
+- **Full regression & bundle:** `flutter analyze` (0 issues), `flutter test` (65/65 passed), `flutter build web --release` (succeeded + Wasm dry run succeeded), `worker/` `vitest` (7/7), `tsc --noEmit` (0 errors), `wrangler deploy --dry-run` (87 static assets synced cleanly; `worker/src/index.ts` untouched).
+- **No commit/push/deploy performed yet** — awaiting user approval for Cloudflare deploy and `v1.1.0` APK release tag.
+
+## Spending Analysis — Phase 3 Implementation Notes
+- Added `/spending` route in `app/lib/app/router/app_router.dart` (`CustomTransitionPage`, fade `<200ms`, respects `disableAnimationsOf`) and added an "Analyze Spending (CSV)" entry card in `app/lib/features/budget/budget_screen.dart` (keeps 5-tab bar unchanged).
+- Created `app/lib/features/spending/spending_charts.dart` (`PlanComparisonBars`, `MonthlyTrendChart`, `CategoryBreakdownBars` using pure-Dart `CustomPainter` & `TweenAnimationBuilder` honoring reduced motion in both light and AMOLED `#000000` dark modes).
+- Created `app/lib/features/spending/category_override_sheet.dart` (themed Metro Poster bottom sheets for editing category/bucket + `"Apply to all matching"` merchant rule, and Delete All Data confirmation).
+- Created `app/lib/features/spending/spending_screen.dart` (Privacy & Option 1 header, `file_picker` `withData: true` + sample loader, Step 2 column mapping & preview table before import, Step 3 dashboard with 50/30/20 comparison, monthly trend, interactive category filter, top 5 & flagged anomalies, and editable transactions list).
+- Extended `app/lib/app/locale/app_strings.dart` with full English & Tamil (`ta`) copy for `/spending` (categories, buckets, denominators, anomaly reasons, errors, confirmations).
+- Updated `app/web/manifest.json` (`Semippu`, standalone, `#F5F3EC` / `#1B4FD8`, existing blue/yellow `₹` icons untouched) and `app/web/index.html` (`theme-color` meta tags for light/dark, pinch-zoom preserved).
+- Added widget test suite `app/test/spending_screen_test.dart`.
+
+## Spending Analysis — Phase 2 Implementation Notes
+- Created `app/lib/core/spending/categorizer.dart` (locale-neutral `SpendingCategory` enum, `normalizeMerchantKey` stripping `UPI`/`POS`/`IMPS`/`NEFT`, UTRs, and `@handle` suffixes, ordered student rule table covering RD/FD savings, self-transfers, refunds, ATM cash kept as spending, and fallback `other`, plus per-transaction & `"apply to all matching"` merchant rules).
+- Created `app/lib/core/spending/spending_analytics.dart` (`MonthlySpendingSummary`, `CategoryBreakdownItem`, `PlanComparison` with explicit `PlanDenominatorSource` and zero `NaN`/`Infinity`, top 5 debits, and structured `AnomalyFlag` with `>= 2.5×` category median for `>= 3` debits or `>= 3×` overall median).
+- Created `app/lib/features/spending/spending_controller.dart` (`SpendingNotifier` with Option 1 persistence: strictly in-memory by default, opt-in `shared_preferences` storage for structured JSON only, wipe on toggle-off, full wipe on `deleteAllData()`, replace-on-reimport preserving saved merchant rules).
+- Added unit test suite `app/test/spending_analytics_test.dart` (covering rules, overrides, refunds/transfers/ATM, edge cases, Option 1 persistence, and end-to-end `sample_statement.csv` run).
+
+## Spending Analysis — Phase 1 Implementation Notes
+- Created `app/lib/core/spending/spending_models.dart` (`SpendingBucket`, `StatementParseException`, `RawStatementTable`, `ColumnMapping`, `StatementTransaction`, `StatementParseResult`).
+- Created `app/lib/core/spending/csv_parser.dart` (rejects PDF/XLSX/XLS/images/binary/empty/>5 MB, handles UTF-8 BOM + Latin-1 fallback + UTF-16 BOM, delimiter sniffing, RFC-4180 quote parsing, preamble/summary skipping, auto column mapping for Indian bank headers, Indian date & currency parsing, and `UPI/...` merchant hint extraction).
+- Added anonymized 3-month demo CSV at `app/assets/sample_data/sample_statement.csv` (36 transactions, total debits `35,931.00`, total credits `36,299.00`).
+- Added unit test suite `app/test/csv_parser_test.dart`.
+
 ## Locked Decisions (Phase 0 Approval)
 - **Visual design:** Switched from `Tangerine chat` to **Metro Poster** (bold civic-transit neo-brutalism). Bundled `BalooThambi2-Variable.ttf` and `HindMadurai-{Regular,Medium,SemiBold,Bold}.ttf` (with OFL licenses) inside `app/assets/fonts/` so Tamil and Latin text work offline in the Android APK.
 - **Hosting:** Switched from separate Cloudflare Pages + Worker to **Cloudflare Workers with Static Assets** (single same-origin deployment for Flutter web, versioned JSONs, and `/api/*` Groq proxy).

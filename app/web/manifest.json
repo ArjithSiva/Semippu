@@ -1,11 +1,11 @@
 {
-    "name": "semippu",
-    "short_name": "semippu",
+    "name": "Semippu",
+    "short_name": "Semippu",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F5F3EC",
+    "theme_color": "#1B4FD8",
+    "description": "Zero-account, privacy-first budgeting and scam-spotting app for students and first earners.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

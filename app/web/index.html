@@ -7,6 +7,8 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <!-- Pinch-zoom intentionally enabled: never add user-scalable=no or maximum-scale=1 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1B4FD8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta name="description" content="Semippu — Zero-account budgeting and scam-spotting app for students and first earners.">
 
   <meta name="mobile-web-app-capable" content="yes">
@@ -21,5 +23,12 @@
 </head>
 <body>
   <script src="flutter_bootstrap.js" async></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

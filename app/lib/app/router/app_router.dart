@@ -9,6 +9,7 @@ import '../../features/lessons/lessons_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/practice/practice_screen.dart';
 import '../../features/score/score_screen.dart';
+import '../../features/spending/spending_screen.dart';
 import '../../shared/widgets/app_shell.dart';
 import '../theme/metro_tokens.dart';
 
@@ -104,6 +105,11 @@ GoRouter createAppRouter() {
         path: '/help',
         pageBuilder: (context, state) =>
             _metroPage(state, const HelpScreen(), context),
+      ),
+      GoRoute(
+        path: '/spending',
+        pageBuilder: (context, state) =>
+            _metroPage(state, const SpendingScreen(), context),
       ),
     ],
   );

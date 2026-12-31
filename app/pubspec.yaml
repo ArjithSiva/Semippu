@@ -43,6 +43,7 @@ dependencies:
   intl: ^0.20.3
   flutter_localizations:
     sdk: flutter
+  file_picker: ^13.6.3
 
 dev_dependencies:
   flutter_test:
@@ -72,6 +73,7 @@ flutter:
     - assets/content/lessons/ta/lessons.v1.json
     - assets/content/scenarios/en/scenarios.v1.json
     - assets/content/scenarios/ta/scenarios.v1.json
+    - assets/sample_data/sample_statement.csv
 
   fonts:
     - family: BalooThambi2
